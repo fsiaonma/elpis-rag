@@ -1,4 +1,5 @@
 const { execSync } = require('child_process');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -21,6 +22,13 @@ const DEFAULT_ROUTE = `${BASE.slice(0, -1)}${HOME_ROUTE}`;
 function normalizeBase(value) {
   const trimmed = String(value).replace(/^\/+|\/+$/g, '');
   return trimmed ? `/${trimmed}/` : '/';
+}
+
+// 这两个脚本的文件名不带哈希，浏览器会按旧缓存加载；用内容哈希做版本号，
+// 否则重新部署后，来过的访客会拿新页面配旧数据（例如旧菜单）。
+function version(relativePath) {
+  const content = fs.readFileSync(path.join(OUT_DIR, relativePath));
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);
 }
 
 function walk(dir) {
@@ -112,8 +120,8 @@ function main() {
     '    window.options = {};',
     '  })();',
     '</script>',
-    `<script src="${BASE}demo/seed.js"></script>`,
-    `<script src="${BASE}demo/mock-api.js"></script>`,
+    `<script src="${BASE}demo/seed.js?v=${version('demo/seed.js')}"></script>`,
+    `<script src="${BASE}demo/mock-api.js?v=${version('demo/mock-api.js')}"></script>`,
   ].join('\n');
 
   // Inject before the first module script so XHR is patched before axios runs
