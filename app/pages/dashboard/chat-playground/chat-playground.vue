@@ -2,19 +2,19 @@
 	<div class="chat-page">
 		<div class="chat-bar">
 			<div class="chat-bar-left">
-				<h1 class="chat-title">对话测试</h1>
+				<h1 class="chat-title">{{ t('chat.title') }}</h1>
 				<kb-select :model-value="kbId" :list="list" :loading="kbLoading" @update:model-value="select" />
 			</div>
 			<div class="chat-bar-right">
 				<div class="option">
-					<span class="rg-muted">Top K</span>
+					<span class="rg-muted">{{ t('chat.topK') }}</span>
 					<el-input-number v-model="topK" :min="1" :max="20" size="small" controls-position="right" class="topk" />
 				</div>
 				<div class="option">
-					<span class="rg-muted">调试信息</span>
+					<span class="rg-muted">{{ t('chat.debug') }}</span>
 					<el-switch v-model="debug" size="small" />
 				</div>
-				<el-button :icon="Plus" :disabled="!messages.length" @click="reset">新对话</el-button>
+				<el-button :icon="Plus" :disabled="!messages.length" @click="reset">{{ t('chat.newChat') }}</el-button>
 			</div>
 		</div>
 
@@ -29,10 +29,10 @@
 						<div class="rg-empty-icon">
 							<el-icon><ChatDotRound /></el-icon>
 						</div>
-						<div class="rg-empty-title">向「{{ current?.name || '知识库' }}」提问</div>
-						<div class="rg-empty-desc">
-							回答只依据该知识库中的文档生成，并标注引用的片段。同一个对话内支持多轮追问。
+						<div class="rg-empty-title">
+							{{ t('chat.welcomeTitle', { name: current?.name || t('chat.welcomeFallback') }) }}
 						</div>
+						<div class="rg-empty-desc">{{ t('chat.welcomeDesc') }}</div>
 						<!-- 仅在线演示的预置知识库带示例问题；正常部署没有这个字段，不会显示。 -->
 						<div v-if="current?.sampleQuestions?.length" class="samples">
 							<button
@@ -48,7 +48,7 @@
 					</div>
 
 					<div v-for="(message, index) in messages" :key="index" :class="['message', `message--${message.role}`]">
-						<div class="avatar">{{ message.role === 'user' ? '你' : 'AI' }}</div>
+						<div class="avatar">{{ message.role === 'user' ? t('chat.avatarUser') : t('chat.avatarAi') }}</div>
 						<div class="bubble-wrap">
 							<div v-if="message.role === 'user'" class="bubble bubble--user">{{ message.content }}</div>
 
@@ -66,12 +66,20 @@
 								</div>
 
 								<div v-if="!message.pending && !message.error" class="meta">
-									<span class="rg-link" @click="activeIndex = index">{{ message.sources.length }} 条引用</span>
-									<span>检索 {{ formatDuration(message.timings?.retrievalMs) }}</span>
-									<span>生成 {{ formatDuration(message.timings?.generationMs) }}</span>
-									<span v-if="message.usage?.totalTokens">{{ formatNumber(message.usage.totalTokens) }} tokens</span>
-									<span class="rg-link" @click="navigate('traces', { traceId: message.traceId })">追踪</span>
-									<span class="rg-link" @click="copyText(message.content, '回答已复制')">复制</span>
+									<span class="rg-link" @click="activeIndex = index">
+										{{ t('chat.citations', { count: message.sources.length }) }}
+									</span>
+									<span>{{ t('chat.retrieveMs', { time: formatDuration(message.timings?.retrievalMs) }) }}</span>
+									<span>{{ t('chat.generateMs', { time: formatDuration(message.timings?.generationMs) }) }}</span>
+									<span v-if="message.usage?.totalTokens">
+										{{ t('chat.tokens', { count: formatNumber(message.usage.totalTokens) }) }}
+									</span>
+									<span class="rg-link" @click="navigate('traces', { traceId: message.traceId })">
+										{{ t('chat.trace') }}
+									</span>
+									<span class="rg-link" @click="copyText(message.content, t('chat.copied'))">
+										{{ t('common.copy') }}
+									</span>
 								</div>
 							</template>
 						</div>
@@ -86,7 +94,7 @@
 							:autosize="{ minRows: 1, maxRows: 6 }"
 							resize="none"
 							:disabled="!kbId"
-							placeholder="输入问题，Enter 发送，Shift + Enter 换行"
+							:placeholder="t('chat.placeholder')"
 							@keydown.enter.exact.prevent="send"
 						/>
 						<el-button
@@ -103,14 +111,14 @@
 
 			<aside class="sources">
 				<div class="sources-head">
-					<span class="rg-card-title">引用来源</span>
-					<span v-if="active" class="rg-card-sub">第 {{ activeTurn }} 轮回答</span>
+					<span class="rg-card-title">{{ t('chat.sources.title') }}</span>
+					<span v-if="active" class="rg-card-sub">{{ t('chat.sources.turn', { turn: activeTurn }) }}</span>
 				</div>
 				<div ref="sourceScroller" class="sources-body">
 					<template v-if="active">
 						<div v-if="!active.sources.length" class="rg-empty">
-							<div class="rg-empty-title">这次回答没有命中片段</div>
-							<div class="rg-empty-desc">没有片段达到知识库的相似度阈值，模型在没有参考资料的情况下作答。</div>
+							<div class="rg-empty-title">{{ t('chat.sources.noHitsTitle') }}</div>
+							<div class="rg-empty-desc">{{ t('chat.sources.noHitsDesc') }}</div>
 						</div>
 						<div
 							v-for="source in active.sources"
@@ -121,7 +129,7 @@
 							<div class="source-head">
 								<span class="rg-cite">{{ source.citation }}</span>
 								<span class="source-doc" :title="source.documentName">{{ source.documentName }}</span>
-								<span v-if="source.page" class="rg-tag">第 {{ source.page }} 页</span>
+								<span v-if="source.page" class="rg-tag">{{ t('common.page', { page: source.page }) }}</span>
 							</div>
 							<div class="source-body">{{ source.content }}</div>
 							<div class="rg-score">
@@ -131,7 +139,7 @@
 						</div>
 
 						<template v-if="active.debug">
-							<div class="rg-label debug-label">发送给模型的消息</div>
+							<div class="rg-label debug-label">{{ t('chat.sources.debugPrompt') }}</div>
 							<pre class="rg-code debug">{{ prettyJson(active.debug.prompt) }}</pre>
 						</template>
 					</template>
@@ -139,8 +147,8 @@
 						<div class="rg-empty-icon">
 							<el-icon><Document /></el-icon>
 						</div>
-						<div class="rg-empty-title">暂无引用</div>
-						<div class="rg-empty-desc">提问后，回答所依据的文档片段会显示在这里。</div>
+						<div class="rg-empty-title">{{ t('chat.sources.emptyTitle') }}</div>
+						<div class="rg-empty-desc">{{ t('chat.sources.emptyDesc') }}</div>
 					</div>
 				</div>
 			</aside>
@@ -163,6 +171,7 @@ import {
 	renderAnswer,
 	scorePercent,
 } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useKnowledgeBases, useNavigate } from '../common/use-knowledge-bases.js';
 
 const navigate = useNavigate();
@@ -218,7 +227,12 @@ async function send() {
 	if (!messages.value[index]?.pending) return;
 
 	if (!res.ok) {
-		messages.value[index] = { role: 'assistant', error: res.message || '请求失败', content: '', sources: [] };
+		messages.value[index] = {
+			role: 'assistant',
+			error: res.message || t('common.requestFailed'),
+			content: '',
+			sources: [],
+		};
 	} else {
 		const data = res.data || {};
 		conversationId.value = data.conversationId || conversationId.value;

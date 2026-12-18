@@ -1,4 +1,5 @@
 import $curl from '$elpisCommon/curl.js';
+import { t } from './i18n.js';
 
 /**
  * 对 Elpis `$curl` 的薄封装。
@@ -23,7 +24,7 @@ async function request(method, url, options = {}) {
 	return {
 		ok: false,
 		code: res?.code,
-		message: res?.message || '请求失败',
+		message: res?.message || t('common.requestFailed'),
 	};
 }
 
@@ -54,7 +55,7 @@ export const api = {
 		return request('post', `/api/proj/document/kb/${kbId}/upload`, {
 			data: form,
 			timeout: LONG_TIMEOUT,
-			errorMessage: `「${file.name}」上传未完成`,
+			errorMessage: t('docs.upload.incomplete', { name: file.name }),
 		});
 	},
 

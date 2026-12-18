@@ -1,4 +1,5 @@
 import { ElMessage } from 'element-plus';
+import { t, tOr } from './i18n.js';
 
 export function formatTime(iso) {
 	if (!iso) return '—';
@@ -13,10 +14,10 @@ export function formatRelative(iso) {
 	const time = new Date(iso).getTime();
 	if (Number.isNaN(time)) return '—';
 	const seconds = Math.max(0, Math.round((Date.now() - time) / 1000));
-	if (seconds < 60) return '刚刚';
-	if (seconds < 3600) return `${Math.floor(seconds / 60)} 分钟前`;
-	if (seconds < 86400) return `${Math.floor(seconds / 3600)} 小时前`;
-	if (seconds < 86400 * 30) return `${Math.floor(seconds / 86400)} 天前`;
+	if (seconds < 60) return t('time.justNow');
+	if (seconds < 3600) return t('time.minutesAgo', { n: Math.floor(seconds / 60) });
+	if (seconds < 86400) return t('time.hoursAgo', { n: Math.floor(seconds / 3600) });
+	if (seconds < 86400 * 30) return t('time.daysAgo', { n: Math.floor(seconds / 86400) });
 	return formatTime(iso);
 }
 
@@ -53,27 +54,29 @@ export function scorePercent(score) {
 }
 
 const DOCUMENT_STATUS = {
-	pending: { text: '排队中', tone: 'info', busy: true },
-	parsing: { text: '解析中', tone: 'info', busy: true },
-	chunking: { text: '切片中', tone: 'info', busy: true },
-	embedding: { text: '向量化中', tone: 'violet', busy: true },
-	indexing: { text: '写入索引', tone: 'violet', busy: true },
-	completed: { text: '已索引', tone: 'success', busy: false },
-	failed: { text: '失败', tone: 'danger', busy: false },
+	pending: { tone: 'info', busy: true },
+	parsing: { tone: 'info', busy: true },
+	chunking: { tone: 'info', busy: true },
+	embedding: { tone: 'violet', busy: true },
+	indexing: { tone: 'violet', busy: true },
+	completed: { tone: 'success', busy: false },
+	failed: { tone: 'danger', busy: false },
 };
 
 export function documentStatus(status) {
-	return DOCUMENT_STATUS[status] ?? { text: status || '未知', tone: '', busy: false };
+	const meta = DOCUMENT_STATUS[status] ?? { tone: '', busy: false };
+	return { ...meta, text: tOr(`status.doc.${status}`, status || t('common.unknown')) };
 }
 
 const KB_STATUS = {
-	ready: { text: '就绪', tone: 'success', busy: false },
-	indexing: { text: '索引中', tone: 'info', busy: true },
-	error: { text: '异常', tone: 'danger', busy: false },
+	ready: { tone: 'success', busy: false },
+	indexing: { tone: 'info', busy: true },
+	error: { tone: 'danger', busy: false },
 };
 
 export function knowledgeBaseStatus(status) {
-	return KB_STATUS[status] ?? { text: status || '未知', tone: '', busy: false };
+	const meta = KB_STATUS[status] ?? { tone: '', busy: false };
+	return { ...meta, text: tOr(`status.kb.${status}`, status || t('common.unknown')) };
 }
 
 export function badgeClass(meta) {
@@ -102,12 +105,12 @@ export function prettyJson(value) {
 	}
 }
 
-export async function copyText(text, successMessage = '已复制') {
+export async function copyText(text, successMessage) {
 	try {
 		await navigator.clipboard.writeText(text);
-		ElMessage.success(successMessage);
+		ElMessage.success(successMessage || t('common.copied'));
 	} catch {
-		ElMessage.warning('浏览器未允许写入剪贴板，请手动选择文本复制');
+		ElMessage.warning(t('common.copyFailed'));
 	}
 }
 

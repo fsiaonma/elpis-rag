@@ -2,45 +2,45 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">API 集成</h1>
-				<p class="rg-page-desc">为知识库生成 API Key，业务系统即可通过 HTTP 接口进行检索与问答。</p>
+				<h1 class="rg-page-title">{{ t('api.title') }}</h1>
+				<p class="rg-page-desc">{{ t('api.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
 				<kb-select :model-value="kbId" :list="list" :loading="kbLoading" @update:model-value="select" />
 			</div>
 		</div>
 
-		<no-kb v-if="loaded && !list.length" hint="API Key 与知识库绑定。先创建知识库，再回到这里生成 Key。" />
+		<no-kb v-if="loaded && !list.length" :hint="t('api.noKbHint')" />
 
 		<template v-else-if="kbId">
 			<div v-if="isDemo" class="demo-tip">
-				当前为静态演示模式：此处生成的 API Key（<code>sk_demo_</code> 开头）仅保存在本浏览器，无法对外提供真实 HTTP 接口调用。
+				{{ t('api.demoTipBefore') }}<code>sk_demo_</code>{{ t('api.demoTipAfter') }}
 			</div>
 			<div class="top">
 				<div class="rg-card">
 					<div class="rg-card-head">
-						<h2 class="rg-card-title">接入信息</h2>
+						<h2 class="rg-card-title">{{ t('api.info.title') }}</h2>
 					</div>
 					<div class="rg-card-body info">
 						<div class="info-row">
-							<span class="rg-label">Base URL</span>
+							<span class="rg-label">{{ t('api.info.baseUrl') }}</span>
 							<div class="info-value">
 								<span class="rg-mono">{{ baseUrl }}</span>
 								<el-button text size="small" :icon="CopyDocument" @click="copyText(baseUrl)" />
 							</div>
 						</div>
 						<div class="info-row">
-							<span class="rg-label">知识库 ID</span>
+							<span class="rg-label">{{ t('api.info.kbId') }}</span>
 							<div class="info-value">
 								<span class="rg-mono">{{ kbId }}</span>
 								<el-button text size="small" :icon="CopyDocument" @click="copyText(kbId)" />
 							</div>
 						</div>
 						<div class="info-row">
-							<span class="rg-label">认证方式</span>
+							<span class="rg-label">{{ t('api.info.auth') }}</span>
 							<div class="info-value">
 								<span class="rg-mono">X-API-Key: &lt;key&gt;</span>
-								<span class="rg-muted">或</span>
+								<span class="rg-muted">{{ t('common.or') }}</span>
 								<span class="rg-mono">Authorization: Bearer &lt;key&gt;</span>
 							</div>
 						</div>
@@ -49,42 +49,46 @@
 
 				<div class="rg-card">
 					<div class="rg-card-head">
-						<h2 class="rg-card-title">API Key</h2>
-						<el-button type="primary" size="small" :icon="Plus" @click="openCreate">生成 Key</el-button>
+						<h2 class="rg-card-title">{{ t('api.keys.title') }}</h2>
+						<el-button type="primary" size="small" :icon="Plus" @click="openCreate">
+							{{ t('api.keys.generate') }}
+						</el-button>
 					</div>
 					<el-table v-if="keys.length" :data="keys">
-						<el-table-column label="名称" prop="name" min-width="120" />
-						<el-table-column label="Key" min-width="150">
+						<el-table-column :label="t('api.keys.colName')" prop="name" min-width="120" />
+						<el-table-column :label="t('api.keys.colKey')" min-width="150">
 							<template #default="{ row }">
 								<span class="rg-mono">{{ row.keyPrefix }}••••••••</span>
 							</template>
 						</el-table-column>
-						<el-table-column label="创建时间" width="150">
+						<el-table-column :label="t('api.keys.colCreated')" width="150">
 							<template #default="{ row }">{{ formatTime(row.createdAt) }}</template>
 						</el-table-column>
-						<el-table-column label="状态" width="100">
+						<el-table-column :label="t('api.keys.colStatus')" width="100">
 							<template #default="{ row }">
 								<span :class="['rg-badge', row.revokedAt ? '' : 'rg-badge--success']">
-									{{ row.revokedAt ? '已吊销' : '有效' }}
+									{{ row.revokedAt ? t('api.keys.revoked') : t('api.keys.active') }}
 								</span>
 							</template>
 						</el-table-column>
 						<el-table-column width="80" align="right">
 							<template #default="{ row }">
-								<el-button v-if="!row.revokedAt" link type="danger" @click="revoke(row)">吊销</el-button>
+								<el-button v-if="!row.revokedAt" link type="danger" @click="revoke(row)">
+									{{ t('api.keys.revoke') }}
+								</el-button>
 							</template>
 						</el-table-column>
 					</el-table>
 					<div v-else class="rg-empty keys-empty">
-						<div class="rg-empty-title">还没有 API Key</div>
-						<div class="rg-empty-desc">Key 只能访问当前知识库，完整内容仅在生成时显示一次。</div>
+						<div class="rg-empty-title">{{ t('api.keys.emptyTitle') }}</div>
+						<div class="rg-empty-desc">{{ t('api.keys.emptyDesc') }}</div>
 					</div>
 				</div>
 			</div>
 
 			<div class="rg-card">
 				<div class="rg-card-head">
-					<h2 class="rg-card-title">调用示例</h2>
+					<h2 class="rg-card-title">{{ t('api.examples.title') }}</h2>
 					<el-radio-group v-model="language" size="small">
 						<el-radio-button value="curl">cURL</el-radio-button>
 						<el-radio-button value="node">Node.js</el-radio-button>
@@ -92,69 +96,75 @@
 					</el-radio-group>
 				</div>
 				<div class="rg-card-body examples">
-					<div v-for="example in examples" :key="example.title" class="example">
+					<div v-for="example in examples" :key="example.path" class="example">
 						<div class="example-head">
 							<div>
 								<span class="method">POST</span>
 								<span class="rg-mono">{{ example.path }}</span>
 								<span class="rg-muted example-title">{{ example.title }}</span>
 							</div>
-							<el-button text size="small" :icon="CopyDocument" @click="copyText(example.code, '示例已复制')">
-								复制
+							<el-button text size="small" :icon="CopyDocument" @click="copyText(example.code, t('api.examples.copied'))">
+								{{ t('common.copy') }}
 							</el-button>
 						</div>
 						<pre class="rg-code rg-code--nowrap">{{ example.code }}</pre>
 					</div>
 					<p class="rg-muted note">
-						示例中的 <code>YOUR_API_KEY</code> 需要替换为生成的 Key。Key 只在生成时显示一次，这里不会回填。
+						{{ t('api.examples.noteBefore') }}<code>YOUR_API_KEY</code>{{ t('api.examples.noteAfter') }}
 					</p>
 				</div>
 			</div>
 
 			<div class="rg-card reference">
 				<div class="rg-card-head">
-					<h2 class="rg-card-title">接口列表</h2>
-					<span class="rg-card-sub">完整字段说明见 docs/api.md 与 docs/openapi.yaml</span>
+					<h2 class="rg-card-title">{{ t('api.ref.title') }}</h2>
+					<span class="rg-card-sub">{{ t('api.ref.sub') }}</span>
 				</div>
 				<el-table :data="endpoints">
-					<el-table-column label="方法" width="100">
+					<el-table-column :label="t('api.ref.colMethod')" width="100">
 						<template #default="{ row }">
 							<span :class="['method', `method--${row.method.toLowerCase()}`]">{{ row.method }}</span>
 						</template>
 					</el-table-column>
-					<el-table-column label="路径" min-width="360">
+					<el-table-column :label="t('api.ref.colPath')" min-width="360">
 						<template #default="{ row }">
 							<span class="rg-mono">{{ row.path }}</span>
 						</template>
 					</el-table-column>
-					<el-table-column label="说明" prop="desc" min-width="240" />
-					<el-table-column label="认证" width="110">
-						<template #default="{ row }">{{ row.auth ? 'API Key' : '无需' }}</template>
+					<el-table-column :label="t('api.ref.colDesc')" prop="desc" min-width="240" />
+					<el-table-column :label="t('api.ref.colAuth')" width="110">
+						<template #default="{ row }">{{ row.auth ? 'API Key' : t('api.ref.authNone') }}</template>
 					</el-table-column>
 				</el-table>
 			</div>
 		</template>
 
-		<el-dialog v-model="dialog.visible" :title="dialog.created ? 'API Key 已生成' : '生成 API Key'" width="520px">
+		<el-dialog
+			v-model="dialog.visible"
+			:title="dialog.created ? t('api.dialog.createdTitle') : t('api.dialog.createTitle')"
+			width="520px"
+		>
 			<template v-if="dialog.created">
-				<p class="created-tip">请立即复制并妥善保存。关闭后无法再次查看完整的 Key。</p>
+				<p class="created-tip">{{ t('api.dialog.createdTip') }}</p>
 				<div class="created-key">
 					<span class="rg-mono">{{ dialog.created }}</span>
-					<el-button type="primary" size="small" :icon="CopyDocument" @click="copyText(dialog.created, 'API Key 已复制')">
-						复制
+					<el-button type="primary" size="small" :icon="CopyDocument" @click="copyText(dialog.created, t('api.dialog.keyCopied'))">
+						{{ t('common.copy') }}
 					</el-button>
 				</div>
 			</template>
 			<el-form v-else label-position="top" @submit.prevent="create">
-				<el-form-item label="名称">
-					<el-input v-model="dialog.name" maxlength="40" placeholder="例如：客服系统" />
+				<el-form-item :label="t('api.dialog.name')">
+					<el-input v-model="dialog.name" maxlength="40" :placeholder="t('api.dialog.namePlaceholder')" />
 				</el-form-item>
 			</el-form>
 			<template #footer>
-				<el-button v-if="dialog.created" type="primary" @click="dialog.visible = false">我已保存</el-button>
+				<el-button v-if="dialog.created" type="primary" @click="dialog.visible = false">
+					{{ t('api.dialog.saved') }}
+				</el-button>
 				<template v-else>
-					<el-button @click="dialog.visible = false">取消</el-button>
-					<el-button type="primary" :loading="dialog.saving" @click="create">生成</el-button>
+					<el-button @click="dialog.visible = false">{{ t('common.cancel') }}</el-button>
+					<el-button type="primary" :loading="dialog.saving" @click="create">{{ t('api.dialog.submit') }}</el-button>
 				</template>
 			</template>
 		</el-dialog>
@@ -169,6 +179,7 @@ import KbSelect from '../components/kb-select.vue';
 import NoKb from '../components/no-kb.vue';
 import { api } from '../common/api.js';
 import { copyText, formatTime } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useKnowledgeBases } from '../common/use-knowledge-bases.js';
 
 const { list, loading: kbLoading, loaded, kbId, select, load } = useKnowledgeBases();
@@ -204,10 +215,10 @@ async function create() {
 
 async function revoke(row) {
 	try {
-		await ElMessageBox.confirm(`吊销后，使用「${row.name}」的调用方会立即失去访问权限。`, '吊销 API Key', {
+		await ElMessageBox.confirm(t('api.revoke.confirm', { name: row.name }), t('api.revoke.title'), {
 			type: 'warning',
-			confirmButtonText: '吊销',
-			cancelButtonText: '取消',
+			confirmButtonText: t('api.keys.revoke'),
+			cancelButtonText: t('common.cancel'),
 			confirmButtonClass: 'el-button--danger',
 		});
 	} catch {
@@ -215,7 +226,7 @@ async function revoke(row) {
 	}
 	const res = await api.revokeApiKey(kbId.value, row.id);
 	if (res.ok) {
-		ElMessage.success('已吊销');
+		ElMessage.success(t('api.revoke.success'));
 		await loadKeys();
 	}
 }
@@ -223,8 +234,9 @@ async function revoke(row) {
 const examples = computed(() => {
 	const retrievePath = `/knowledge-bases/${kbId.value}/retrieve`;
 	const chatPath = `/knowledge-bases/${kbId.value}/chat`;
-	const retrieveBody = { query: '年假有多少天？', topK: 5 };
-	const chatBody = { question: '年假有多少天？', includeSources: true };
+	const sampleQuery = t('api.examples.sampleQuery');
+	const retrieveBody = { query: sampleQuery, topK: 5 };
+	const chatBody = { question: sampleQuery, includeSources: true };
 
 	const build = (path, body) => {
 		const url = `${baseUrl}${path}`;
@@ -264,22 +276,22 @@ const examples = computed(() => {
 	};
 
 	return [
-		{ title: '向量检索，返回命中片段', path: `/api/v1${retrievePath}`, code: build(retrievePath, retrieveBody) },
-		{ title: '知识库问答，返回回答与引用', path: `/api/v1${chatPath}`, code: build(chatPath, chatBody) },
+		{ title: t('api.examples.retrieveTitle'), path: `/api/v1${retrievePath}`, code: build(retrievePath, retrieveBody) },
+		{ title: t('api.examples.chatTitle'), path: `/api/v1${chatPath}`, code: build(chatPath, chatBody) },
 	];
 });
 
-const endpoints = [
-	{ method: 'GET', path: '/api/v1/health', desc: '服务健康检查', auth: false },
-	{ method: 'GET', path: '/api/v1/knowledge-bases', desc: 'Key 可访问的知识库', auth: true },
-	{ method: 'GET', path: '/api/v1/knowledge-bases/{id}', desc: '知识库详情', auth: true },
-	{ method: 'GET', path: '/api/v1/knowledge-bases/{id}/documents', desc: '文档列表', auth: true },
-	{ method: 'POST', path: '/api/v1/knowledge-bases/{id}/retrieve', desc: '向量检索', auth: true },
-	{ method: 'POST', path: '/api/v1/knowledge-bases/{id}/chat', desc: '知识库问答（支持多轮）', auth: true },
-	{ method: 'GET', path: '/api/v1/documents/{id}', desc: '文档详情', auth: true },
-	{ method: 'POST', path: '/api/v1/documents/{id}/reindex', desc: '重建文档索引', auth: true },
-	{ method: 'DELETE', path: '/api/v1/documents/{id}', desc: '删除文档', auth: true },
-];
+const endpoints = computed(() => [
+	{ method: 'GET', path: '/api/v1/health', desc: t('api.ep.health'), auth: false },
+	{ method: 'GET', path: '/api/v1/knowledge-bases', desc: t('api.ep.listKb'), auth: true },
+	{ method: 'GET', path: '/api/v1/knowledge-bases/{id}', desc: t('api.ep.getKb'), auth: true },
+	{ method: 'GET', path: '/api/v1/knowledge-bases/{id}/documents', desc: t('api.ep.listDocs'), auth: true },
+	{ method: 'POST', path: '/api/v1/knowledge-bases/{id}/retrieve', desc: t('api.ep.retrieve'), auth: true },
+	{ method: 'POST', path: '/api/v1/knowledge-bases/{id}/chat', desc: t('api.ep.chat'), auth: true },
+	{ method: 'GET', path: '/api/v1/documents/{id}', desc: t('api.ep.getDoc'), auth: true },
+	{ method: 'POST', path: '/api/v1/documents/{id}/reindex', desc: t('api.ep.reindexDoc'), auth: true },
+	{ method: 'DELETE', path: '/api/v1/documents/{id}', desc: t('api.ep.deleteDoc'), auth: true },
+]);
 
 watch(kbId, loadKeys);
 onMounted(load);

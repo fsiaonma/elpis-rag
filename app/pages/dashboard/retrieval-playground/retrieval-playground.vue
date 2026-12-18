@@ -2,8 +2,8 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">检索测试</h1>
-				<p class="rg-page-desc">只做向量检索、不调用对话模型，用来观察命中的片段与相似度，调整 Top K 和阈值。</p>
+				<h1 class="rg-page-title">{{ t('retrieval.title') }}</h1>
+				<p class="rg-page-desc">{{ t('retrieval.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
 				<kb-select :model-value="kbId" :list="list" :loading="kbLoading" @update:model-value="select" />
@@ -15,19 +15,19 @@
 		<div v-else class="layout">
 			<div class="rg-card panel">
 				<div class="rg-card-body">
-					<div class="rg-label field-label">查询</div>
+					<div class="rg-label field-label">{{ t('retrieval.query') }}</div>
 					<el-input
 						v-model="query"
 						type="textarea"
 						:rows="5"
 						resize="none"
-						placeholder="输入一个问题或关键词，例如：年假有多少天？"
+						:placeholder="t('retrieval.queryPlaceholder')"
 						@keydown.enter.exact.prevent="run"
 					/>
 
 					<div class="field">
 						<div class="field-head">
-							<span class="rg-label">Top K</span>
+							<span class="rg-label">{{ t('retrieval.topK') }}</span>
 							<span class="rg-mono">{{ topK }}</span>
 						</div>
 						<el-slider v-model="topK" :min="1" :max="20" />
@@ -35,16 +35,20 @@
 
 					<div class="field">
 						<div class="field-head">
-							<span class="rg-label">相似度阈值</span>
+							<span class="rg-label">{{ t('retrieval.threshold') }}</span>
 							<span class="rg-mono">{{ scoreThreshold.toFixed(2) }}</span>
 						</div>
 						<el-slider v-model="scoreThreshold" :min="0" :max="1" :step="0.01" />
 					</div>
 
 					<p class="defaults">
-						知识库默认值：Top K {{ current?.config?.retrieval?.topK ?? '—' }}，阈值
-						{{ current?.config?.retrieval?.scoreThreshold ?? '—' }}。
-						<span class="rg-link" @click="resetParams">恢复默认</span>
+						{{
+							t('retrieval.defaults', {
+								topK: current?.config?.retrieval?.topK ?? '—',
+								threshold: current?.config?.retrieval?.scoreThreshold ?? '—',
+							})
+						}}
+						<span class="rg-link" @click="resetParams">{{ t('retrieval.reset') }}</span>
 					</p>
 
 					<el-button
@@ -55,18 +59,20 @@
 						:disabled="!kbId || !query.trim()"
 						@click="run"
 					>
-						检索
+						{{ t('retrieval.run') }}
 					</el-button>
 				</div>
 			</div>
 
 			<div class="rg-card results">
 				<div class="rg-card-head">
-					<h2 class="rg-card-title">命中片段</h2>
+					<h2 class="rg-card-title">{{ t('retrieval.results') }}</h2>
 					<div v-if="result" class="result-meta">
-						<span>{{ result.hits.length }} 条</span>
+						<span>{{ t('retrieval.hitCount', { count: result.hits.length }) }}</span>
 						<span>{{ formatDuration(result.retrievalMs) }}</span>
-						<span class="rg-link" @click="navigate('traces', { traceId: result.traceId })">查看追踪</span>
+						<span class="rg-link" @click="navigate('traces', { traceId: result.traceId })">
+							{{ t('retrieval.viewTrace') }}
+						</span>
 					</div>
 				</div>
 
@@ -75,7 +81,7 @@
 						<div class="hit-head">
 							<span class="hit-rank">{{ index + 1 }}</span>
 							<span class="hit-doc" :title="hit.documentName">{{ hit.documentName }}</span>
-							<span v-if="hit.page" class="rg-tag">第 {{ hit.page }} 页</span>
+							<span v-if="hit.page" class="rg-tag">{{ t('common.page', { page: hit.page }) }}</span>
 							<span class="rg-score">
 								<span class="rg-score-bar"><i :style="{ width: `${scorePercent(hit.score)}%` }"></i></span>
 								{{ formatScore(hit.score) }}
@@ -85,7 +91,7 @@
 						<div class="hit-foot">
 							<span class="rg-mono rg-muted">{{ hit.chunkId }}</span>
 							<span v-if="hit.content.length > 260" class="rg-link" @click="expanded[hit.chunkId] = !expanded[hit.chunkId]">
-								{{ expanded[hit.chunkId] ? '收起' : '展开全文' }}
+								{{ expanded[hit.chunkId] ? t('retrieval.collapse') : t('retrieval.expand') }}
 							</span>
 						</div>
 					</div>
@@ -95,9 +101,9 @@
 					<div class="rg-empty-icon">
 						<el-icon><Search /></el-icon>
 					</div>
-					<div class="rg-empty-title">没有命中任何片段</div>
+					<div class="rg-empty-title">{{ t('retrieval.empty.noHitsTitle') }}</div>
 					<div class="rg-empty-desc">
-						没有片段的相似度达到 {{ lastThreshold.toFixed(2) }}。可以降低阈值再试，或确认文档已完成索引。
+						{{ t('retrieval.empty.noHitsDesc', { threshold: lastThreshold.toFixed(2) }) }}
 					</div>
 				</div>
 
@@ -105,8 +111,8 @@
 					<div class="rg-empty-icon">
 						<el-icon><Aim /></el-icon>
 					</div>
-					<div class="rg-empty-title">输入查询开始检索</div>
-					<div class="rg-empty-desc">结果按相似度从高到低排列，并显示来源文档与分数。</div>
+					<div class="rg-empty-title">{{ t('retrieval.empty.initTitle') }}</div>
+					<div class="rg-empty-desc">{{ t('retrieval.empty.initDesc') }}</div>
 				</div>
 			</div>
 		</div>
@@ -120,6 +126,7 @@ import KbSelect from '../components/kb-select.vue';
 import NoKb from '../components/no-kb.vue';
 import { api } from '../common/api.js';
 import { formatDuration, formatScore, scorePercent } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useKnowledgeBases, useNavigate } from '../common/use-knowledge-bases.js';
 
 const navigate = useNavigate();

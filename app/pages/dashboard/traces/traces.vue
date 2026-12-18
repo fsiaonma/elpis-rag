@@ -2,51 +2,51 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">调用追踪</h1>
-				<p class="rg-page-desc">每次检索与问答的执行步骤、耗时、输入输出，用于排查回答质量与性能问题。</p>
+				<h1 class="rg-page-title">{{ t('traces.title') }}</h1>
+				<p class="rg-page-desc">{{ t('traces.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
 				<el-radio-group v-model="kind">
-					<el-radio-button value="">全部</el-radio-button>
-					<el-radio-button value="chat">问答</el-radio-button>
-					<el-radio-button value="retrieval">检索</el-radio-button>
+					<el-radio-button value="">{{ t('common.all') }}</el-radio-button>
+					<el-radio-button value="chat">{{ t('traces.kind.chat') }}</el-radio-button>
+					<el-radio-button value="retrieval">{{ t('traces.kind.retrieval') }}</el-radio-button>
 				</el-radio-group>
-				<el-button :icon="Refresh" :loading="loading" @click="load">刷新</el-button>
+				<el-button :icon="Refresh" :loading="loading" @click="load">{{ t('common.refresh') }}</el-button>
 			</div>
 		</div>
 
 		<div class="rg-card">
 			<el-table v-if="filtered.length" :data="filtered" row-key="traceId" class="clickable" @row-click="open">
-				<el-table-column label="时间" width="170">
+				<el-table-column :label="t('traces.col.time')" width="170">
 					<template #default="{ row }">{{ formatTime(row.createdAt) }}</template>
 				</el-table-column>
-				<el-table-column label="类型" width="100">
+				<el-table-column :label="t('traces.col.type')" width="100">
 					<template #default="{ row }">
 						<span :class="['rg-badge', 'rg-badge--plain', row.kind === 'chat' ? 'rg-badge--violet' : 'rg-badge--info']">
-							{{ row.kind === 'chat' ? '问答' : '检索' }}
+							{{ row.kind === 'chat' ? t('traces.kind.chat') : t('traces.kind.retrieval') }}
 						</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="请求" min-width="280">
+				<el-table-column :label="t('traces.col.request')" min-width="280">
 					<template #default="{ row }">
 						<span class="request">{{ requestText(row) }}</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="知识库" min-width="140">
+				<el-table-column :label="t('traces.col.kb')" min-width="140">
 					<template #default="{ row }">{{ kbName(row.knowledgeBaseId) }}</template>
 				</el-table-column>
-				<el-table-column label="步骤" width="80" align="right">
+				<el-table-column :label="t('traces.col.steps')" width="80" align="right">
 					<template #default="{ row }">{{ row.steps.length }}</template>
 				</el-table-column>
-				<el-table-column label="耗时" width="110" align="right">
+				<el-table-column :label="t('traces.col.duration')" width="110" align="right">
 					<template #default="{ row }">
 						<span class="rg-mono">{{ formatDuration(totalMs(row)) }}</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="结果" width="100">
+				<el-table-column :label="t('traces.col.result')" width="100">
 					<template #default="{ row }">
 						<span :class="['rg-badge', hasError(row) ? 'rg-badge--danger' : 'rg-badge--success']">
-							{{ hasError(row) ? '失败' : '成功' }}
+							{{ hasError(row) ? t('traces.result.failed') : t('traces.result.ok') }}
 						</span>
 					</template>
 				</el-table-column>
@@ -55,33 +55,33 @@
 				<div class="rg-empty-icon">
 					<el-icon><Operation /></el-icon>
 				</div>
-				<div class="rg-empty-title">暂无追踪记录</div>
-				<div class="rg-empty-desc">在「检索测试」「对话测试」或通过 API 发起调用后，记录会出现在这里。</div>
+				<div class="rg-empty-title">{{ t('traces.empty.title') }}</div>
+				<div class="rg-empty-desc">{{ t('traces.empty.desc') }}</div>
 			</div>
 		</div>
 
-		<el-drawer v-model="drawer.visible" size="760px" title="追踪详情">
+		<el-drawer v-model="drawer.visible" size="760px" :title="t('traces.drawer.title')">
 			<div v-loading="drawer.loading">
 				<template v-if="drawer.trace">
 					<div class="summary">
 						<div class="summary-item">
-							<span class="rg-label">类型</span>
-							<span>{{ drawer.trace.kind === 'chat' ? '问答' : '检索' }}</span>
+							<span class="rg-label">{{ t('traces.drawer.type') }}</span>
+							<span>{{ drawer.trace.kind === 'chat' ? t('traces.kind.chat') : t('traces.kind.retrieval') }}</span>
 						</div>
 						<div class="summary-item">
-							<span class="rg-label">总耗时</span>
+							<span class="rg-label">{{ t('traces.drawer.total') }}</span>
 							<span>{{ formatDuration(totalMs(drawer.trace)) }}</span>
 						</div>
 						<div class="summary-item">
-							<span class="rg-label">知识库</span>
+							<span class="rg-label">{{ t('traces.drawer.kb') }}</span>
 							<span>{{ kbName(drawer.trace.knowledgeBaseId) }}</span>
 						</div>
 						<div class="summary-item">
-							<span class="rg-label">时间</span>
+							<span class="rg-label">{{ t('traces.drawer.time') }}</span>
 							<span>{{ formatTime(drawer.trace.createdAt) }}</span>
 						</div>
 						<div class="summary-item summary-item--wide">
-							<span class="rg-label">Trace ID</span>
+							<span class="rg-label">{{ t('traces.drawer.traceId') }}</span>
 							<span class="rg-mono">{{ drawer.trace.traceId }}</span>
 						</div>
 					</div>
@@ -105,10 +105,10 @@
 								</div>
 								<div v-if="step.error" class="step-error">{{ step.error }}</div>
 								<div v-if="opened[step.stepId]" class="step-detail">
-									<div class="rg-label">输入</div>
+									<div class="rg-label">{{ t('traces.drawer.input') }}</div>
 									<pre class="rg-code io">{{ prettyJson(step.input) || '—' }}</pre>
 									<template v-if="step.output !== undefined">
-										<div class="rg-label">输出</div>
+										<div class="rg-label">{{ t('traces.drawer.output') }}</div>
 										<pre class="rg-code io">{{ prettyJson(step.output) }}</pre>
 									</template>
 								</div>
@@ -127,6 +127,7 @@ import { useRoute } from 'vue-router';
 import { ArrowRight, Operation, Refresh } from '@element-plus/icons-vue';
 import { api } from '../common/api.js';
 import { formatDuration, formatTime, prettyJson } from '../common/format.js';
+import { t } from '../common/i18n.js';
 
 const route = useRoute();
 

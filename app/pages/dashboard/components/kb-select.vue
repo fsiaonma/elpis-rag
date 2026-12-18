@@ -2,8 +2,8 @@
 	<el-select
 		:model-value="modelValue"
 		:loading="loading"
-		placeholder="选择知识库"
-		no-data-text="还没有知识库"
+		:placeholder="t('kbSelect.placeholder')"
+		:no-data-text="t('kbSelect.empty')"
 		class="kb-select"
 		@update:model-value="(value) => emit('update:modelValue', value)"
 	>
@@ -13,7 +13,7 @@
 		<el-option v-for="kb in list" :key="kb.id" :label="kb.name" :value="kb.id">
 			<div class="kb-option">
 				<span class="kb-option-name">{{ kb.name }}</span>
-				<span class="kb-option-meta">{{ kb.documentCount || 0 }} 篇文档</span>
+				<span class="kb-option-meta">{{ t('kbSelect.docCount', { count: kb.documentCount || 0 }) }}</span>
 			</div>
 		</el-option>
 	</el-select>
@@ -21,6 +21,7 @@
 
 <script setup>
 import { Collection } from '@element-plus/icons-vue';
+import { t } from '../common/i18n.js';
 
 defineProps({
 	modelValue: { type: String, default: '' },

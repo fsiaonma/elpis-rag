@@ -2,13 +2,13 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">概览</h1>
-				<p class="rg-page-desc">知识库、文档索引与问答调用的整体情况。</p>
+				<h1 class="rg-page-title">{{ t('home.title') }}</h1>
+				<p class="rg-page-desc">{{ t('home.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
-				<el-button :icon="Refresh" :loading="loading" @click="load">刷新</el-button>
+				<el-button :icon="Refresh" :loading="loading" @click="load">{{ t('common.refresh') }}</el-button>
 				<el-button type="primary" :icon="Plus" @click="navigate('knowledgeBases', { create: '1' })">
-					创建知识库
+					{{ t('common.createKb') }}
 				</el-button>
 			</div>
 		</div>
@@ -16,21 +16,20 @@
 		<div v-if="stats?.demoMode" class="notice notice--warning">
 			<el-icon><WarningFilled /></el-icon>
 			<span>
-				当前为<strong>在线演示</strong>：没有后端服务，页面数据是预置的 Elpis 文档知识库。示例问题的回答是事先用真实模型录制的，
-				其他问题只返回关键词检索到的片段；你的新建、上传等操作只保存在本浏览器。
+				{{ t('home.notice.demoBefore') }}<strong>{{ t('home.notice.demoStrong') }}</strong>{{ t('home.notice.demoAfter') }}
 			</span>
 		</div>
 		<div v-else-if="stats?.mockMode" class="notice notice--warning">
 			<el-icon><WarningFilled /></el-icon>
 			<span>
-				当前为 <strong>Mock 模式</strong>：向量与回答由本地规则生成，不调用真实模型，结果仅用于验证流程。
+				{{ t('home.notice.mockBefore') }}<strong>{{ t('home.notice.mockStrong') }}</strong>{{ t('home.notice.mockAfter') }}
 			</span>
 		</div>
 		<div v-else-if="stats && !stats.runtime?.modelKeyConfigured" class="notice notice--danger">
 			<el-icon><WarningFilled /></el-icon>
 			<span>
-				未检测到模型 API Key，文档向量化与问答会失败。请在 <code>config/config.local.js</code> 或环境变量
-				<code>QWEN_API_KEY</code> 中配置后重启服务。
+				{{ t('home.notice.noKeyBefore') }}<code>config/config.local.js</code>{{ t('home.notice.noKeyMid')
+				}}<code>QWEN_API_KEY</code>{{ t('home.notice.noKeyAfter') }}
 			</span>
 		</div>
 
@@ -50,8 +49,8 @@
 		<div class="columns">
 			<div class="rg-card">
 				<div class="rg-card-head">
-					<h2 class="rg-card-title">知识库</h2>
-					<span class="rg-link" @click="navigate('knowledgeBases')">查看全部</span>
+					<h2 class="rg-card-title">{{ t('home.kb.title') }}</h2>
+					<span class="rg-link" @click="navigate('knowledgeBases')">{{ t('home.kb.viewAll') }}</span>
 				</div>
 				<div v-if="knowledgeBases.length" class="kb-list">
 					<div
@@ -63,11 +62,11 @@
 						<div class="kb-avatar">{{ (kb.name || '?').slice(0, 1) }}</div>
 						<div class="kb-main">
 							<div class="kb-name">{{ kb.name }}</div>
-							<div class="kb-desc">{{ kb.description || '暂无描述' }}</div>
+							<div class="kb-desc">{{ kb.description || t('common.noDesc') }}</div>
 						</div>
 						<div class="kb-figures">
-							<span>{{ formatNumber(kb.documentCount) }} 文档</span>
-							<span>{{ formatNumber(kb.chunkCount) }} 切片</span>
+							<span>{{ t('home.kb.docs', { count: formatNumber(kb.documentCount) }) }}</span>
+							<span>{{ t('home.kb.chunks', { count: formatNumber(kb.chunkCount) }) }}</span>
 						</div>
 						<span :class="badgeClass(knowledgeBaseStatus(kb.status))">
 							{{ knowledgeBaseStatus(kb.status).text }}
@@ -78,38 +77,40 @@
 					<div class="rg-empty-icon">
 						<el-icon><Collection /></el-icon>
 					</div>
-					<div class="rg-empty-title">还没有知识库</div>
-					<div class="rg-empty-desc">创建知识库、上传文档，即可开始检索与问答。</div>
-					<el-button type="primary" @click="navigate('knowledgeBases', { create: '1' })">创建知识库</el-button>
+					<div class="rg-empty-title">{{ t('noKb.title') }}</div>
+					<div class="rg-empty-desc">{{ t('home.kb.emptyDesc') }}</div>
+					<el-button type="primary" @click="navigate('knowledgeBases', { create: '1' })">
+						{{ t('common.createKb') }}
+					</el-button>
 				</div>
 			</div>
 
 			<div class="side">
 				<div class="rg-card">
 					<div class="rg-card-head">
-						<h2 class="rg-card-title">运行环境</h2>
+						<h2 class="rg-card-title">{{ t('home.env.title') }}</h2>
 						<span
 							v-if="stats"
 							:class="['rg-badge', stats.demoMode || stats.mockMode ? 'rg-badge--warning' : 'rg-badge--success']"
 						>
-							{{ stats.demoMode ? '在线演示' : stats.mockMode ? 'Mock' : '真实模型' }}
+							{{ stats.demoMode ? t('home.env.demo') : stats.mockMode ? t('home.env.mock') : t('home.env.live') }}
 						</span>
 					</div>
 					<div class="rg-card-body env">
 						<div class="env-row">
-							<span class="env-key">对话模型</span>
-							<span class="rg-mono">{{ stats?.runtime?.llmModel || '—' }}</span>
+							<span class="env-key">{{ t('home.env.llm') }}</span>
+							<span class="rg-mono">{{ llmLabel }}</span>
 						</div>
 						<div class="env-row">
-							<span class="env-key">向量模型</span>
-							<span class="rg-mono">{{ stats?.runtime?.embeddingModel || '—' }}</span>
+							<span class="env-key">{{ t('home.env.embedding') }}</span>
+							<span class="rg-mono">{{ embeddingLabel }}</span>
 						</div>
 						<div class="env-row">
-							<span class="env-key">向量库</span>
+							<span class="env-key">{{ t('home.env.vector') }}</span>
 							<span class="rg-mono">{{ vectorLabel }}</span>
 						</div>
 						<div v-if="stats?.runtime?.vectorUrl" class="env-row">
-							<span class="env-key">向量库地址</span>
+							<span class="env-key">{{ t('home.env.vectorUrl') }}</span>
 							<span class="rg-mono">{{ stats.runtime.vectorUrl }}</span>
 						</div>
 					</div>
@@ -117,10 +118,10 @@
 
 				<div class="rg-card">
 					<div class="rg-card-head">
-						<h2 class="rg-card-title">快速开始</h2>
+						<h2 class="rg-card-title">{{ t('home.steps.title') }}</h2>
 					</div>
 					<div class="rg-card-body steps">
-						<div v-for="(step, index) in steps" :key="step.title" class="step" @click="navigate(step.page)">
+						<div v-for="(step, index) in steps" :key="step.page" class="step" @click="navigate(step.page)">
 							<span class="step-index">{{ index + 1 }}</span>
 							<div>
 								<div class="step-title">{{ step.title }}</div>
@@ -135,11 +136,11 @@
 
 		<div class="rg-card tasks">
 			<div class="rg-card-head">
-				<h2 class="rg-card-title">最近处理的文档</h2>
-				<span class="rg-card-sub">每个知识库最近 5 篇</span>
+				<h2 class="rg-card-title">{{ t('home.tasks.title') }}</h2>
+				<span class="rg-card-sub">{{ t('home.tasks.sub') }}</span>
 			</div>
 			<el-table v-if="tasks.length" :data="tasks">
-				<el-table-column label="文档" min-width="280">
+				<el-table-column :label="t('home.tasks.colDoc')" min-width="280">
 					<template #default="{ row }">
 						<div class="doc-cell">
 							<span :class="fileTypeClass(row.extension)">{{ fileTypeLabel(row.extension) }}</span>
@@ -147,22 +148,22 @@
 						</div>
 					</template>
 				</el-table-column>
-				<el-table-column label="知识库" min-width="160">
+				<el-table-column :label="t('home.tasks.colKb')" min-width="160">
 					<template #default="{ row }">
 						<span class="rg-link" @click="navigate('documents', { kbId: row.knowledgeBaseId })">
 							{{ row.knowledgeBaseName }}
 						</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="状态" width="130">
+				<el-table-column :label="t('home.tasks.colStatus')" width="130">
 					<template #default="{ row }">
 						<span :class="badgeClass(documentStatus(row.status))">{{ documentStatus(row.status).text }}</span>
 					</template>
 				</el-table-column>
-				<el-table-column label="切片" width="100" align="right">
+				<el-table-column :label="t('home.tasks.colChunks')" width="100" align="right">
 					<template #default="{ row }">{{ formatNumber(row.chunkCount) }}</template>
 				</el-table-column>
-				<el-table-column label="更新时间" width="150" align="right">
+				<el-table-column :label="t('home.tasks.colUpdated')" width="150" align="right">
 					<template #default="{ row }">{{ formatRelative(row.updatedAt) }}</template>
 				</el-table-column>
 			</el-table>
@@ -170,8 +171,8 @@
 				<div class="rg-empty-icon">
 					<el-icon><Document /></el-icon>
 				</div>
-				<div class="rg-empty-title">暂无文档</div>
-				<div class="rg-empty-desc">上传文档后，解析、切片与向量化的进度会显示在这里。</div>
+				<div class="rg-empty-title">{{ t('home.tasks.emptyTitle') }}</div>
+				<div class="rg-empty-desc">{{ t('home.tasks.emptyDesc') }}</div>
 			</div>
 		</div>
 	</div>
@@ -200,6 +201,7 @@ import {
 	formatRelative,
 	knowledgeBaseStatus,
 } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useNavigate } from '../common/use-knowledge-bases.js';
 
 const navigate = useNavigate();
@@ -210,10 +212,21 @@ const loading = ref(false);
 const knowledgeBases = computed(() => stats.value?.recentKnowledgeBases ?? []);
 const tasks = computed(() => stats.value?.recentTasks ?? []);
 
+const llmLabel = computed(() => {
+	if (stats.value?.demoMode) return t('home.env.demoLlm');
+	return stats.value?.runtime?.llmModel || '—';
+});
+
+const embeddingLabel = computed(() => {
+	if (stats.value?.demoMode) return t('home.env.demoEmbedding');
+	return stats.value?.runtime?.embeddingModel || '—';
+});
+
 const vectorLabel = computed(() => {
+	if (stats.value?.demoMode) return t('home.env.demoVector');
 	const driver = stats.value?.runtime?.vectorDriver;
 	if (driver === 'qdrant') return 'Qdrant';
-	if (driver === 'file') return '本地文件索引';
+	if (driver === 'file') return t('home.env.vectorFile');
 	return driver || '—';
 });
 
@@ -223,42 +236,44 @@ const statCards = computed(() => {
 	const indexed = Number(s.indexedDocumentCount || 0);
 	return [
 		{
-			label: '知识库',
+			label: t('home.stat.kb'),
 			value: formatNumber(s.knowledgeBaseCount),
-			hint: '相互隔离的独立索引',
+			hint: t('home.stat.kbHint'),
 			icon: Collection,
 			tone: 'blue',
 		},
 		{
-			label: '文档',
+			label: t('home.stat.docs'),
 			value: formatNumber(documents),
-			hint: documents ? `${formatNumber(indexed)} 篇已完成索引` : '尚未上传',
+			hint: documents ? t('home.stat.docsIndexed', { count: formatNumber(indexed) }) : t('home.stat.docsEmpty'),
 			icon: Files,
 			tone: 'green',
 		},
 		{
-			label: '切片',
+			label: t('home.stat.chunks'),
 			value: formatNumber(s.chunkCount),
-			hint: '已写入向量库的文本块',
+			hint: t('home.stat.chunksHint'),
 			icon: Grid,
 			tone: 'violet',
 		},
 		{
-			label: '近期问答',
+			label: t('home.stat.chats'),
 			value: formatNumber(s.recentChatRuns),
-			hint: Number(s.recentFailures) ? `${s.recentFailures} 个步骤失败` : '最近 20 次调用内',
+			hint: Number(s.recentFailures)
+				? t('home.stat.chatsFailed', { count: s.recentFailures })
+				: t('home.stat.chatsHint'),
 			icon: ChatDotRound,
 			tone: Number(s.recentFailures) ? 'red' : 'amber',
 		},
 	];
 });
 
-const steps = [
-	{ title: '创建知识库', desc: '设置切片大小与检索参数', page: 'knowledgeBases' },
-	{ title: '上传文档', desc: '支持 PDF、DOCX、Markdown、TXT、HTML', page: 'documents' },
-	{ title: '检索与对话测试', desc: '查看命中片段、引用与耗时', page: 'chat' },
-	{ title: '接入业务系统', desc: '生成 API Key，通过 HTTP 调用', page: 'api' },
-];
+const steps = computed(() => [
+	{ title: t('home.steps.1.title'), desc: t('home.steps.1.desc'), page: 'knowledgeBases' },
+	{ title: t('home.steps.2.title'), desc: t('home.steps.2.desc'), page: 'documents' },
+	{ title: t('home.steps.3.title'), desc: t('home.steps.3.desc'), page: 'chat' },
+	{ title: t('home.steps.4.title'), desc: t('home.steps.4.desc'), page: 'api' },
+]);
 
 async function load() {
 	loading.value = true;

@@ -2,16 +2,16 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">文档管理</h1>
-				<p class="rg-page-desc">上传文档后自动完成解析、切片、向量化并写入索引。</p>
+				<h1 class="rg-page-title">{{ t('docs.title') }}</h1>
+				<p class="rg-page-desc">{{ t('docs.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
 				<kb-select :model-value="kbId" :list="list" :loading="kbLoading" @update:model-value="select" />
-				<el-button :icon="Refresh" :disabled="!kbId" @click="loadDocuments()">刷新</el-button>
+				<el-button :icon="Refresh" :disabled="!kbId" @click="loadDocuments()">{{ t('common.refresh') }}</el-button>
 			</div>
 		</div>
 
-		<no-kb v-if="loaded && !list.length" hint="文档需要归属于某个知识库。先创建知识库，再回到这里上传文档。" />
+		<no-kb v-if="loaded && !list.length" :hint="t('docs.noKbHint')" />
 
 		<template v-else-if="kbId">
 			<el-upload
@@ -26,8 +26,10 @@
 				<div class="upload-inner">
 					<el-icon class="upload-icon"><UploadFilled /></el-icon>
 					<div>
-						<div class="upload-title">拖拽文件到这里，或 <em>点击选择</em></div>
-						<div class="upload-hint">支持 PDF、DOCX、Markdown、TXT、HTML，单个文件不超过 20 MB，可一次选择多个</div>
+						<div class="upload-title">
+							{{ t('docs.upload.titleBefore') }}<em>{{ t('docs.upload.titleEm') }}</em>
+						</div>
+						<div class="upload-hint">{{ t('docs.upload.hint') }}</div>
 					</div>
 				</div>
 			</el-upload>
@@ -37,26 +39,34 @@
 					<div class="summary">
 						<h2 class="rg-card-title">{{ current?.name }}</h2>
 						<span class="rg-card-sub">
-							{{ documents.length }} 篇文档 · {{ formatNumber(totalChunks) }} 个切片
-							<template v-if="busyCount"> · {{ busyCount }} 篇处理中</template>
+							{{ t('docs.summary', { docs: documents.length, chunks: formatNumber(totalChunks) }) }}
+							<template v-if="busyCount">{{ t('docs.summaryBusy', { count: busyCount }) }}</template>
 						</span>
 					</div>
-					<el-input v-model="keyword" :prefix-icon="Search" placeholder="搜索文件名" clearable class="search" />
+					<el-input
+						v-model="keyword"
+						:prefix-icon="Search"
+						:placeholder="t('docs.searchPlaceholder')"
+						clearable
+						class="search"
+					/>
 				</div>
 
 				<el-table v-if="filtered.length" :data="filtered" row-key="id">
-					<el-table-column label="文档" min-width="300">
+					<el-table-column :label="t('docs.col.doc')" min-width="300">
 						<template #default="{ row }">
 							<div class="doc-cell" @click="openDetail(row)">
 								<span :class="fileTypeClass(row.extension)">{{ fileTypeLabel(row.extension) }}</span>
 								<div class="doc-main">
 									<div class="doc-name" :title="row.name">{{ row.name }}</div>
-									<div class="doc-meta">{{ formatBytes(row.size) }} · 版本 {{ row.indexVersion }}</div>
+									<div class="doc-meta">
+										{{ formatBytes(row.size) }} · {{ t('docs.meta.version', { version: row.indexVersion }) }}
+									</div>
 								</div>
 							</div>
 						</template>
 					</el-table-column>
-					<el-table-column label="状态" width="150">
+					<el-table-column :label="t('docs.col.status')" width="150">
 						<template #default="{ row }">
 							<el-tooltip v-if="row.status === 'failed' && row.error" :content="row.error" placement="top">
 								<span :class="badgeClass(documentStatus(row.status))">{{ documentStatus(row.status).text }}</span>
@@ -66,17 +76,19 @@
 							</span>
 						</template>
 					</el-table-column>
-					<el-table-column label="切片" width="100" align="right">
+					<el-table-column :label="t('docs.col.chunks')" width="100" align="right">
 						<template #default="{ row }">{{ formatNumber(row.chunkCount) }}</template>
 					</el-table-column>
-					<el-table-column label="更新时间" width="170">
+					<el-table-column :label="t('docs.col.updated')" width="170">
 						<template #default="{ row }">{{ formatTime(row.updatedAt) }}</template>
 					</el-table-column>
-					<el-table-column label="操作" width="210" align="right">
+					<el-table-column :label="t('docs.col.actions')" width="210" align="right">
 						<template #default="{ row }">
-							<el-button link type="primary" @click="openDetail(row)">详情</el-button>
-							<el-button link type="primary" :loading="reindexing[row.id]" @click="reindex(row)">重建索引</el-button>
-							<el-button link type="danger" @click="remove(row)">删除</el-button>
+							<el-button link type="primary" @click="openDetail(row)">{{ t('docs.action.detail') }}</el-button>
+							<el-button link type="primary" :loading="reindexing[row.id]" @click="reindex(row)">
+								{{ t('docs.action.reindex') }}
+							</el-button>
+							<el-button link type="danger" @click="remove(row)">{{ t('common.delete') }}</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
@@ -85,79 +97,85 @@
 					<div class="rg-empty-icon">
 						<el-icon><Document /></el-icon>
 					</div>
-					<div class="rg-empty-title">{{ documents.length ? '没有匹配的文档' : '这个知识库还没有文档' }}</div>
+					<div class="rg-empty-title">
+						{{ documents.length ? t('docs.empty.noMatchTitle') : t('docs.empty.title') }}
+					</div>
 					<div class="rg-empty-desc">
-						{{ documents.length ? '换一个关键词试试。' : '把文件拖到上方区域即可开始，处理进度会实时显示在这里。' }}
+						{{ documents.length ? t('docs.empty.noMatchDesc') : t('docs.empty.desc') }}
 					</div>
 				</div>
 			</div>
 		</template>
 
-		<el-drawer v-model="drawer.visible" size="720px" :title="drawer.doc?.name || '文档详情'">
+		<el-drawer v-model="drawer.visible" size="720px" :title="drawer.doc?.name || t('docs.drawer.title')">
 			<div v-loading="drawer.loading" class="detail">
 				<template v-if="drawer.doc">
 					<div class="detail-grid">
 						<div class="detail-item">
-							<span class="rg-label">状态</span>
+							<span class="rg-label">{{ t('docs.drawer.status') }}</span>
 							<span :class="badgeClass(documentStatus(drawer.doc.status))">
 								{{ documentStatus(drawer.doc.status).text }}
 							</span>
 						</div>
 						<div class="detail-item">
-							<span class="rg-label">大小</span>
+							<span class="rg-label">{{ t('docs.drawer.size') }}</span>
 							<span>{{ formatBytes(drawer.doc.size) }}</span>
 						</div>
 						<div class="detail-item">
-							<span class="rg-label">切片</span>
+							<span class="rg-label">{{ t('docs.drawer.chunks') }}</span>
 							<span>{{ formatNumber(drawer.doc.chunkCount) }}</span>
 						</div>
 						<div class="detail-item">
-							<span class="rg-label">索引版本</span>
+							<span class="rg-label">{{ t('docs.drawer.version') }}</span>
 							<span>{{ drawer.doc.indexVersion }}</span>
 						</div>
 						<div class="detail-item detail-item--wide">
-							<span class="rg-label">文档 ID</span>
+							<span class="rg-label">{{ t('docs.drawer.docId') }}</span>
 							<span class="rg-mono">{{ drawer.doc.id }}</span>
 						</div>
 						<div class="detail-item detail-item--wide">
-							<span class="rg-label">上传时间</span>
+							<span class="rg-label">{{ t('docs.drawer.uploadedAt') }}</span>
 							<span>{{ formatTime(drawer.doc.uploadedAt) }}</span>
 						</div>
 					</div>
 
 					<div v-if="drawer.doc.error" class="detail-error">
-						<div class="rg-label">失败原因</div>
+						<div class="rg-label">{{ t('docs.drawer.error') }}</div>
 						<div>{{ drawer.doc.error }}</div>
 					</div>
 
 					<el-tabs v-model="drawer.tab">
-						<el-tab-pane :label="`切片 (${chunks.length})`" name="chunks">
+						<el-tab-pane :label="t('docs.drawer.tabChunks', { count: chunks.length })" name="chunks">
 							<div v-if="chunks.length" class="chunks">
 								<div v-for="chunk in visibleChunks" :key="chunk.chunkId" class="chunk">
 									<div class="chunk-head">
 										<span class="chunk-index">#{{ chunk.chunkIndex + 1 }}</span>
-										<span v-if="chunk.page" class="rg-tag">第 {{ chunk.page }} 页</span>
-										<span class="rg-muted">{{ chunk.content.length }} 字符</span>
+										<span v-if="chunk.page" class="rg-tag">{{ t('common.page', { page: chunk.page }) }}</span>
+										<span class="rg-muted">{{ t('common.chars', { count: chunk.content.length }) }}</span>
 									</div>
 									<div class="chunk-body">{{ chunk.content }}</div>
 								</div>
 								<el-button v-if="chunks.length > chunkLimit" class="more" @click="chunkLimit += 50">
-									显示更多（剩余 {{ chunks.length - chunkLimit }} 个）
+									{{ t('docs.drawer.showMore', { count: chunks.length - chunkLimit }) }}
 								</el-button>
 							</div>
 							<div v-else class="rg-empty">
-								<div class="rg-empty-title">暂无切片</div>
-								<div class="rg-empty-desc">文档完成索引后，这里会列出全部切片。</div>
+								<div class="rg-empty-title">{{ t('docs.drawer.noChunksTitle') }}</div>
+								<div class="rg-empty-desc">{{ t('docs.drawer.noChunksDesc') }}</div>
 							</div>
 						</el-tab-pane>
-						<el-tab-pane label="解析文本" name="text">
+						<el-tab-pane :label="t('docs.drawer.tabText')" name="text">
 							<pre v-if="drawer.doc.parsedText" class="rg-code parsed">{{ parsedPreview }}</pre>
 							<div v-else class="rg-empty">
-								<div class="rg-empty-title">暂无解析文本</div>
+								<div class="rg-empty-title">{{ t('docs.drawer.noTextTitle') }}</div>
 							</div>
 							<p v-if="parsedTruncated" class="rg-muted truncated">
-								文本较长，仅显示前 {{ formatNumber(PARSED_PREVIEW) }} 个字符（共
-								{{ formatNumber(drawer.doc.parsedText.length) }} 个）。
+								{{
+									t('docs.drawer.truncated', {
+										shown: formatNumber(PARSED_PREVIEW),
+										total: formatNumber(drawer.doc.parsedText.length),
+									})
+								}}
 							</p>
 						</el-tab-pane>
 					</el-tabs>
@@ -183,6 +201,7 @@ import {
 	formatNumber,
 	formatTime,
 } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useKnowledgeBases } from '../common/use-knowledge-bases.js';
 
 const ACCEPT = '.pdf,.docx,.txt,.md,.markdown,.html,.htm';
@@ -240,11 +259,11 @@ async function loadDocuments() {
 function beforeUpload(file) {
 	const extension = `.${String(file.name).split('.').pop().toLowerCase()}`;
 	if (!ALLOWED.includes(extension)) {
-		ElMessage.warning(`不支持的文件类型：${file.name}`);
+		ElMessage.warning(t('docs.upload.unsupported', { name: file.name }));
 		return false;
 	}
 	if (file.size > MAX_BYTES) {
-		ElMessage.warning(`文件超过 20 MB：${file.name}`);
+		ElMessage.warning(t('docs.upload.tooLarge', { name: file.name }));
 		return false;
 	}
 	return true;
@@ -256,10 +275,10 @@ async function upload({ file }) {
 
 	if (!res.ok && res.code === DUPLICATE_DOCUMENT_CODE) {
 		try {
-			await ElMessageBox.confirm(`「${file.name}」已存在于当前知识库，是否覆盖并重新索引？`, '文件已存在', {
+			await ElMessageBox.confirm(t('docs.upload.dupConfirm', { name: file.name }), t('docs.upload.dupTitle'), {
 				type: 'warning',
-				confirmButtonText: '覆盖',
-				cancelButtonText: '跳过',
+				confirmButtonText: t('docs.upload.overwrite'),
+				cancelButtonText: t('docs.upload.skip'),
 			});
 		} catch {
 			return;
@@ -268,7 +287,7 @@ async function upload({ file }) {
 	}
 
 	if (res.ok) {
-		ElMessage.success(`「${file.name}」已上传，正在索引`);
+		ElMessage.success(t('docs.upload.success', { name: file.name }));
 		await loadDocuments();
 	}
 }
@@ -280,16 +299,16 @@ async function reindex(row) {
 	schedulePolling();
 	const res = await api.reindexDocument(row.id);
 	reindexing[row.id] = false;
-	if (res.ok) ElMessage.success(`「${row.name}」已重建索引`);
+	if (res.ok) ElMessage.success(t('docs.reindex.success', { name: row.name }));
 	await loadDocuments();
 }
 
 async function remove(row) {
 	try {
-		await ElMessageBox.confirm(`将删除「${row.name}」及其全部切片与向量，此操作不可恢复。`, '删除文档', {
+		await ElMessageBox.confirm(t('docs.delete.confirm', { name: row.name }), t('docs.delete.title'), {
 			type: 'warning',
-			confirmButtonText: '删除',
-			cancelButtonText: '取消',
+			confirmButtonText: t('common.delete'),
+			cancelButtonText: t('common.cancel'),
 			confirmButtonClass: 'el-button--danger',
 		});
 	} catch {
@@ -297,7 +316,7 @@ async function remove(row) {
 	}
 	const res = await api.deleteDocument(row.id);
 	if (res.ok) {
-		ElMessage.success('文档已删除');
+		ElMessage.success(t('docs.delete.success'));
 		await loadDocuments();
 	}
 }

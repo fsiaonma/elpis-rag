@@ -2,12 +2,18 @@
 	<div class="rg-page">
 		<div class="rg-page-head">
 			<div>
-				<h1 class="rg-page-title">知识库</h1>
-				<p class="rg-page-desc">每个知识库拥有独立的文档、向量索引、检索参数与 API Key。</p>
+				<h1 class="rg-page-title">{{ t('kb.title') }}</h1>
+				<p class="rg-page-desc">{{ t('kb.desc') }}</p>
 			</div>
 			<div class="rg-page-actions">
-				<el-input v-model="keyword" :prefix-icon="Search" placeholder="搜索名称、描述或标签" clearable class="search" />
-				<el-button type="primary" :icon="Plus" @click="openCreate">创建知识库</el-button>
+				<el-input
+					v-model="keyword"
+					:prefix-icon="Search"
+					:placeholder="t('kb.searchPlaceholder')"
+					clearable
+					class="search"
+				/>
+				<el-button type="primary" :icon="Plus" @click="openCreate">{{ t('common.createKb') }}</el-button>
 			</div>
 		</div>
 
@@ -17,21 +23,25 @@
 					<div class="kb-avatar">{{ (kb.name || '?').slice(0, 1) }}</div>
 					<div class="kb-title">
 						<div class="kb-name" :title="kb.name">{{ kb.name }}</div>
-						<div class="kb-id rg-mono" title="点击复制 ID" @click="copyText(kb.id, '知识库 ID 已复制')">{{ kb.id }}</div>
+						<div class="kb-id rg-mono" :title="t('kb.copyIdTitle')" @click="copyText(kb.id, t('kb.idCopied'))">
+							{{ kb.id }}
+						</div>
 					</div>
 					<el-dropdown trigger="click" @command="(command) => onCommand(command, kb)">
 						<el-button text :icon="MoreFilled" class="kb-more" />
 						<template #dropdown>
 							<el-dropdown-menu>
-								<el-dropdown-item command="edit" :icon="Setting">设置</el-dropdown-item>
-								<el-dropdown-item command="api" :icon="Key">API 集成</el-dropdown-item>
-								<el-dropdown-item command="delete" :icon="Delete" divided class="danger-item">删除</el-dropdown-item>
+								<el-dropdown-item command="edit" :icon="Setting">{{ t('kb.action.settings') }}</el-dropdown-item>
+								<el-dropdown-item command="api" :icon="Key">{{ t('kb.action.api') }}</el-dropdown-item>
+								<el-dropdown-item command="delete" :icon="Delete" divided class="danger-item">
+									{{ t('common.delete') }}
+								</el-dropdown-item>
 							</el-dropdown-menu>
 						</template>
 					</el-dropdown>
 				</div>
 
-				<p class="kb-desc">{{ kb.description || '暂无描述' }}</p>
+				<p class="kb-desc">{{ kb.description || t('common.noDesc') }}</p>
 
 				<div class="kb-tags">
 					<span :class="badgeClass(knowledgeBaseStatus(kb.status))">{{ knowledgeBaseStatus(kb.status).text }}</span>
@@ -41,28 +51,32 @@
 				<div class="kb-figures">
 					<div>
 						<div class="figure-value">{{ formatNumber(kb.documentCount) }}</div>
-						<div class="figure-label">文档</div>
+						<div class="figure-label">{{ t('kb.figure.docs') }}</div>
 					</div>
 					<div>
 						<div class="figure-value">{{ formatNumber(kb.chunkCount) }}</div>
-						<div class="figure-label">切片</div>
+						<div class="figure-label">{{ t('kb.figure.chunks') }}</div>
 					</div>
 					<div>
 						<div class="figure-value">{{ kb.config?.retrieval?.topK ?? '—' }}</div>
-						<div class="figure-label">Top K</div>
+						<div class="figure-label">{{ t('kb.figure.topK') }}</div>
 					</div>
 					<div>
 						<div class="figure-value">{{ kb.config?.chunking?.size ?? '—' }}</div>
-						<div class="figure-label">切片长度</div>
+						<div class="figure-label">{{ t('kb.figure.chunkSize') }}</div>
 					</div>
 				</div>
 
 				<div class="kb-foot">
-					<span class="rg-muted">更新于 {{ formatRelative(kb.updatedAt) }}</span>
+					<span class="rg-muted">{{ t('kb.updatedAt', { time: formatRelative(kb.updatedAt) }) }}</span>
 					<div class="kb-actions">
-						<el-button size="small" @click="navigate('documents', { kbId: kb.id })">文档</el-button>
-						<el-button size="small" @click="navigate('retrieval', { kbId: kb.id })">检索</el-button>
-						<el-button size="small" type="primary" plain @click="navigate('chat', { kbId: kb.id })">对话</el-button>
+						<el-button size="small" @click="navigate('documents', { kbId: kb.id })">{{ t('kb.action.docs') }}</el-button>
+						<el-button size="small" @click="navigate('retrieval', { kbId: kb.id })">
+							{{ t('kb.action.retrieve') }}
+						</el-button>
+						<el-button size="small" type="primary" plain @click="navigate('chat', { kbId: kb.id })">
+							{{ t('kb.action.chat') }}
+						</el-button>
 					</div>
 				</div>
 			</div>
@@ -74,38 +88,38 @@
 					<el-icon><Collection /></el-icon>
 				</div>
 				<template v-if="list.length">
-					<div class="rg-empty-title">没有匹配的知识库</div>
-					<div class="rg-empty-desc">换一个关键词试试。</div>
+					<div class="rg-empty-title">{{ t('kb.empty.noMatchTitle') }}</div>
+					<div class="rg-empty-desc">{{ t('kb.empty.noMatchDesc') }}</div>
 				</template>
 				<template v-else>
-					<div class="rg-empty-title">创建第一个知识库</div>
-					<div class="rg-empty-desc">知识库是文档与向量索引的容器。创建后上传文档，即可进行检索和问答。</div>
-					<el-button type="primary" :icon="Plus" @click="openCreate">创建知识库</el-button>
+					<div class="rg-empty-title">{{ t('kb.empty.title') }}</div>
+					<div class="rg-empty-desc">{{ t('kb.empty.desc') }}</div>
+					<el-button type="primary" :icon="Plus" @click="openCreate">{{ t('common.createKb') }}</el-button>
 				</template>
 			</div>
 		</div>
 
 		<el-dialog
 			v-model="dialog.visible"
-			:title="dialog.id ? '知识库设置' : '创建知识库'"
+			:title="dialog.id ? t('kb.dialog.editTitle') : t('kb.dialog.createTitle')"
 			width="640px"
 			:close-on-click-modal="false"
 			destroy-on-close
 		>
 			<el-form ref="formRef" :model="form" :rules="rules" label-position="top">
-				<el-form-item label="名称" prop="name">
-					<el-input v-model="form.name" maxlength="60" placeholder="例如：员工手册" />
+				<el-form-item :label="t('kb.form.name')" prop="name">
+					<el-input v-model="form.name" maxlength="60" :placeholder="t('kb.form.namePlaceholder')" />
 				</el-form-item>
-				<el-form-item label="描述">
+				<el-form-item :label="t('kb.form.desc')">
 					<el-input
 						v-model="form.description"
 						type="textarea"
 						:rows="2"
 						maxlength="300"
-						placeholder="这个知识库收录了哪些内容、给谁使用"
+						:placeholder="t('kb.form.descPlaceholder')"
 					/>
 				</el-form-item>
-				<el-form-item label="标签">
+				<el-form-item :label="t('kb.form.tags')">
 					<el-select
 						v-model="form.tags"
 						multiple
@@ -113,61 +127,63 @@
 						allow-create
 						default-first-option
 						:reserve-keyword="false"
-						placeholder="输入后回车添加"
+						:placeholder="t('kb.form.tagsPlaceholder')"
 						style="width: 100%"
 					/>
 				</el-form-item>
 
-				<div class="section-title">切片</div>
+				<div class="section-title">{{ t('kb.form.chunking') }}</div>
 				<div class="row">
-					<el-form-item label="切片策略">
+					<el-form-item :label="t('kb.form.strategy')">
 						<el-select v-model="form.strategy" style="width: 100%">
-							<el-option label="定长切分（滑动窗口）" value="fixed" />
-							<el-option label="按页切分（PDF）" value="structure" />
+							<el-option :label="t('kb.form.strategyFixed')" value="fixed" />
+							<el-option :label="t('kb.form.strategyStructure')" value="structure" />
 						</el-select>
 					</el-form-item>
-					<el-form-item label="切片长度（字符）">
+					<el-form-item :label="t('kb.form.chunkSize')">
 						<el-input-number v-model="form.size" :min="100" :max="4000" :step="100" controls-position="right" />
 					</el-form-item>
-					<el-form-item label="重叠长度（字符）">
+					<el-form-item :label="t('kb.form.overlap')">
 						<el-input-number v-model="form.overlap" :min="0" :max="1000" :step="50" controls-position="right" />
 					</el-form-item>
 				</div>
-				<p v-if="dialog.id" class="hint">修改切片参数后，已有文档需要在「文档管理」中重建索引才会生效。</p>
+				<p v-if="dialog.id" class="hint">{{ t('kb.form.chunkHint') }}</p>
 
-				<div class="section-title">检索</div>
+				<div class="section-title">{{ t('kb.form.retrieval') }}</div>
 				<div class="row row--two">
-					<el-form-item label="Top K（返回片段数）">
+					<el-form-item :label="t('kb.form.topK')">
 						<el-input-number v-model="form.topK" :min="1" :max="20" controls-position="right" />
 					</el-form-item>
-					<el-form-item label="相似度阈值">
+					<el-form-item :label="t('kb.form.threshold')">
 						<el-input-number
 							v-model="form.scoreThreshold"
 							:min="0"
 							:max="1"
 							:step="0.05"
 							:precision="2"
-							:placeholder="dialog.id ? '' : '默认'"
+							:placeholder="dialog.id ? '' : t('common.default')"
 							controls-position="right"
 						/>
 					</el-form-item>
 				</div>
 
 				<template v-if="dialog.id">
-					<div class="section-title">提示词</div>
-					<el-form-item label="系统提示词">
+					<div class="section-title">{{ t('kb.form.prompts') }}</div>
+					<el-form-item :label="t('kb.form.systemPrompt')">
 						<el-input v-model="form.systemPrompt" type="textarea" :rows="5" />
 					</el-form-item>
-					<el-form-item label="上下文模板">
+					<el-form-item :label="t('kb.form.contextTemplate')">
 						<el-input v-model="form.contextTemplate" type="textarea" :rows="3" />
-						<p class="hint">用 <code v-pre>{{context}}</code> 表示检索到的参考资料插入的位置。</p>
+						<p class="hint">
+							{{ t('kb.form.contextHintBefore') }}<code v-pre>{{context}}</code>{{ t('kb.form.contextHintAfter') }}
+						</p>
 					</el-form-item>
 				</template>
 			</el-form>
 			<template #footer>
-				<el-button @click="dialog.visible = false">取消</el-button>
+				<el-button @click="dialog.visible = false">{{ t('common.cancel') }}</el-button>
 				<el-button type="primary" :loading="dialog.saving" @click="submit">
-					{{ dialog.id ? '保存' : '创建' }}
+					{{ dialog.id ? t('common.save') : t('common.create') }}
 				</el-button>
 			</template>
 		</el-dialog>
@@ -181,6 +197,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { Collection, Delete, Key, MoreFilled, Plus, Search, Setting } from '@element-plus/icons-vue';
 import { api } from '../common/api.js';
 import { badgeClass, copyText, formatNumber, formatRelative, knowledgeBaseStatus } from '../common/format.js';
+import { t } from '../common/i18n.js';
 import { useNavigate } from '../common/use-knowledge-bases.js';
 
 const route = useRoute();
@@ -202,9 +219,9 @@ const filtered = computed(() => {
 const formRef = ref(null);
 const dialog = reactive({ visible: false, id: '', saving: false });
 const form = reactive(emptyForm());
-const rules = {
-	name: [{ required: true, message: '请填写名称', trigger: 'blur' }],
-};
+const rules = computed(() => ({
+	name: [{ required: true, message: t('kb.form.nameRequired'), trigger: 'blur' }],
+}));
 
 function emptyForm() {
 	return {
@@ -255,7 +272,7 @@ async function submit() {
 	const valid = await formRef.value?.validate().catch(() => false);
 	if (!valid) return;
 	if (form.overlap >= form.size) {
-		ElMessage.warning('重叠长度需要小于切片长度');
+		ElMessage.warning(t('kb.form.overlapError'));
 		return;
 	}
 
@@ -285,7 +302,7 @@ async function submit() {
 
 	const created = !dialog.id;
 	dialog.visible = false;
-	ElMessage.success(created ? '知识库已创建' : '设置已保存');
+	ElMessage.success(created ? t('kb.toast.created') : t('kb.toast.saved'));
 	await load();
 	if (created && res.data?.id) {
 		navigate('documents', { kbId: res.data.id });
@@ -294,17 +311,18 @@ async function submit() {
 
 async function remove(kb) {
 	try {
-		await ElMessageBox.confirm(
-			`将删除知识库「${kb.name}」及其全部文档、向量索引和 API Key，此操作不可恢复。`,
-			'删除知识库',
-			{ type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消', confirmButtonClass: 'el-button--danger' },
-		);
+		await ElMessageBox.confirm(t('kb.delete.confirm', { name: kb.name }), t('kb.delete.title'), {
+			type: 'warning',
+			confirmButtonText: t('common.delete'),
+			cancelButtonText: t('common.cancel'),
+			confirmButtonClass: 'el-button--danger',
+		});
 	} catch {
 		return;
 	}
 	const res = await api.deleteKnowledgeBase(kb.id);
 	if (res.ok) {
-		ElMessage.success('知识库已删除');
+		ElMessage.success(t('kb.toast.deleted'));
 		await load();
 	}
 }

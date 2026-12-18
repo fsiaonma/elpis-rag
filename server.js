@@ -8,7 +8,7 @@ const HOME_PAGE = '/view/dashboard/sider/rag-home?proj_key=workspace&key=main&si
 serverStart({
   name: 'elpis-rag',
   homePage: HOME_PAGE,
-  locale: 'zh',
+  locale: 'en',
 }).then(() => {
   const port = process.env.PORT || 8080;
   console.log(`\nelpis-rag is ready: http://${process.env.IP}:${port}${HOME_PAGE}\n`);

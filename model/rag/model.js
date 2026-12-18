@@ -17,23 +17,23 @@ module.exports = {
   menu: [
     {
       key: 'main',
-      name: '工作台',
+      name: 'Workspace',
       menuType: 'module',
       moduleType: 'sider',
       siderConfig: {
         menu: [
-          page('ragDashboard', '概览', '/rag-home'),
-          group('knowledgeGroup', '知识库', [
-            page('knowledgeBases', '知识库列表', '/knowledge-bases'),
-            page('documents', '文档管理', '/documents'),
+          page('ragDashboard', 'Overview', '/rag-home'),
+          group('knowledgeGroup', 'Knowledge Base', [
+            page('knowledgeBases', 'Knowledge Bases', '/knowledge-bases'),
+            page('documents', 'Documents', '/documents'),
           ]),
-          group('playgroundGroup', '效果测试', [
-            page('retrievalPlayground', '检索测试', '/retrieval-playground'),
-            page('chatPlayground', '对话测试', '/chat-playground'),
+          group('playgroundGroup', 'Playground', [
+            page('retrievalPlayground', 'Retrieval', '/retrieval-playground'),
+            page('chatPlayground', 'Chat', '/chat-playground'),
           ]),
-          group('operationGroup', '接入与运维', [
-            page('apiIntegration', 'API 集成', '/integration'),
-            page('traces', '调用追踪', '/traces'),
+          group('operationGroup', 'Integration & Ops', [
+            page('apiIntegration', 'API Integration', '/integration'),
+            page('traces', 'Traces', '/traces'),
           ]),
         ],
       },

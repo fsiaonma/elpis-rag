@@ -93,6 +93,27 @@
 	window.__ELPIS_DEMO_RESET__ = resetState;
 
 	/* ---------- 顶部演示提示条 ---------- */
+	function isZh() {
+		try {
+			return window.localStorage.getItem('elpis-rag.language') === 'zh';
+		} catch {
+			return false;
+		}
+	}
+
+	function updateBannerText() {
+		const textEl = document.querySelector('#rg-demo-banner .rg-demo-banner__text');
+		const btnEl = document.getElementById('rg-demo-reset');
+		if (!textEl || !btnEl) return;
+		if (isZh()) {
+			textEl.textContent = '在线演示模式 · 预置 Elpis 官方文档，新建与上传仅保存在当前浏览器';
+			btnEl.textContent = '重置数据';
+		} else {
+			textEl.textContent = 'Live demo · Pre-loaded Elpis docs. Created items and uploads stay in this browser.';
+			btnEl.textContent = 'Reset data';
+		}
+	}
+
 	function mountBanner() {
 		if (document.getElementById('rg-demo-banner')) return;
 		const bar = document.createElement('div');
@@ -100,11 +121,13 @@
 		bar.className = 'rg-demo-banner';
 		bar.innerHTML =
 			'<span class="rg-demo-banner__dot"></span>' +
-			'<span class="rg-demo-banner__text">在线演示模式 · 预置 Elpis 官方文档，新建与上传仅保存在当前浏览器</span>' +
-			'<button type="button" class="rg-demo-banner__btn" id="rg-demo-reset">重置数据</button>';
+			'<span class="rg-demo-banner__text"></span>' +
+			'<button type="button" class="rg-demo-banner__btn" id="rg-demo-reset"></button>';
 		document.body.insertBefore(bar, document.body.firstChild);
+		updateBannerText();
 		const btn = document.getElementById('rg-demo-reset');
 		if (btn) btn.addEventListener('click', resetState);
+		window.addEventListener('elpis-rag:lang-change', updateBannerText);
 	}
 
 	if (document.readyState === 'loading') {
@@ -685,20 +708,37 @@
 
 			let answer;
 			if (sources.length) {
-				const lines = sources.slice(0, 3).map((s) => {
-					const snippet = s.content.replace(/\s+/g, ' ').slice(0, 120);
-					const page = s.page ? `（第 ${s.page} 页）` : '';
-					return `- ${s.documentName}${page}：${snippet}${s.content.length > 120 ? '…' : ''} [${s.citation}]`;
-				});
-				answer =
-					'当前为**在线演示模式**，未接入真实大模型，无法对自由提问生成总结回答。\n\n' +
-					`已在浏览器内通过关键词检索找到 ${sources.length} 条相关片段（完整内容见右侧「引用来源」）：\n\n` +
-					lines.join('\n') +
-					'\n\n如需体验真实模型问答，可点击「新对话」尝试预置的示例问题，或按 README 在本地部署。';
-			} else {
+				if (isZh()) {
+					const lines = sources.slice(0, 3).map((s) => {
+						const snippet = s.content.replace(/\s+/g, ' ').slice(0, 120);
+						const page = s.page ? `（第 ${s.page} 页）` : '';
+						return `- ${s.documentName}${page}：${snippet}${s.content.length > 120 ? '…' : ''} [${s.citation}]`;
+					});
+					answer =
+						'当前为**在线演示模式**，未接入真实大模型，无法对自由提问生成总结回答。\n\n' +
+						`已在浏览器内通过关键词检索找到 ${sources.length} 条相关片段（完整内容见右侧「引用来源」）：\n\n` +
+						lines.join('\n') +
+						'\n\n如需体验真实模型问答，可点击「新对话」尝试预置的示例问题，或按 README 在本地部署。';
+				} else {
+					const lines = sources.slice(0, 3).map((s) => {
+						const snippet = s.content.replace(/\s+/g, ' ').slice(0, 120);
+						const page = s.page ? ` (Page ${s.page})` : '';
+						return `- ${s.documentName}${page}: ${snippet}${s.content.length > 120 ? '…' : ''} [${s.citation}]`;
+					});
+					answer =
+						'You are in **live demo mode** without a real LLM connected, so free-form questions cannot be summarized.\n\n' +
+						`Found ${sources.length} matching chunks via in-browser keyword search (see Sources on the right for full text):\n\n` +
+						lines.join('\n') +
+						'\n\nTo see real model answers, click "New chat" and try a sample question, or self-host following the README.';
+				}
+			} else if (isZh()) {
 				answer =
 					'当前为**在线演示模式**，未接入真实大模型，且浏览器内关键词检索未命中与该问题匹配的片段。\n\n' +
 					'建议换用文档中的具体关键词（如 `Elpis`、`$curl`、`Job`、`Guardrail`、`RAG`），或点击「新对话」尝试预置的示例问题。';
+			} else {
+				answer =
+					'You are in **live demo mode** without a real LLM connected, and in-browser keyword search found no matching chunks.\n\n' +
+					'Try specific keywords from the docs (such as `Elpis`, `$curl`, `Job`, `Guardrail`, `RAG`), or click "New chat" to try a sample question.';
 			}
 
 			const traceId = uid('trace');
