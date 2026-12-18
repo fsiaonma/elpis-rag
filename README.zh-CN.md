@@ -6,7 +6,7 @@
 
 基于 [Elpis](https://github.com/fsiaonma/elpis) 的自部署知识库与 RAG 平台。上传文档，测试检索和带引用的问答，再让自己的业务系统通过 HTTP 调用同一个知识库。
 
-**在线演示：<https://fsiaonma.github.io/elpis-rag/>**（纯静态、没有后端，见[演示站说明](#在线演示)）
+**官网：<https://fsiaonma.github.io/elpis-rag/>** · **在线演示：<https://fsiaonma.github.io/elpis-rag/demo/>**（纯静态、没有后端，见[演示站说明](#在线演示)）
 
 ![带引用的问答](docs/screenshots/chat.png)
 
@@ -120,7 +120,7 @@ curl -X POST 'http://127.0.0.1:8080/api/v1/knowledge-bases/<id>/chat' \
 
 ## 在线演示
 
-<https://fsiaonma.github.io/elpis-rag/> 是同一套界面的静态版本，接口由运行在你浏览器里的代码代替：
+<https://fsiaonma.github.io/elpis-rag/demo/> 是同一套界面的静态版本，接口由运行在你浏览器里的代码代替：
 
 - 预置一个知识库：5 份 Elpis 官方文档 PDF，142 个切片，由真实流程解析和切分。
 - 10 个示例问题返回的回答和引用，是事先在真实环境（千问 + Qdrant）里录制的。

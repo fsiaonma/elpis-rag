@@ -811,6 +811,17 @@ html.dark .el-message {
 	border-color: var(--rg-warning);
 }
 
+.rg-demo-banner__link {
+	color: var(--rg-text-2);
+	text-decoration: none;
+	font-size: 11.5px;
+	white-space: nowrap;
+}
+
+.rg-demo-banner__link:hover {
+	color: var(--rg-primary);
+}
+
 html.elpis-demo {
 	--rg-top: 88px;
 }

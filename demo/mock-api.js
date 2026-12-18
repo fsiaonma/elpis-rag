@@ -102,13 +102,16 @@
 	}
 
 	function updateBannerText() {
+		const homeEl = document.getElementById('rg-demo-home');
 		const textEl = document.querySelector('#rg-demo-banner .rg-demo-banner__text');
 		const btnEl = document.getElementById('rg-demo-reset');
 		if (!textEl || !btnEl) return;
 		if (isZh()) {
+			if (homeEl) homeEl.textContent = '← 返回官网';
 			textEl.textContent = '在线演示模式 · 预置 Elpis 官方文档，新建与上传仅保存在当前浏览器';
 			btnEl.textContent = '重置数据';
 		} else {
+			if (homeEl) homeEl.textContent = '← Home';
 			textEl.textContent = 'Live demo · Pre-loaded Elpis docs. Created items and uploads stay in this browser.';
 			btnEl.textContent = 'Reset data';
 		}
@@ -119,7 +122,9 @@
 		const bar = document.createElement('div');
 		bar.id = 'rg-demo-banner';
 		bar.className = 'rg-demo-banner';
+		const homeHref = typeof window.__ELPIS_SITE_HOME__ === 'string' ? window.__ELPIS_SITE_HOME__ : '../';
 		bar.innerHTML =
+			`<a class="rg-demo-banner__link" id="rg-demo-home" href="${homeHref}"></a>` +
 			'<span class="rg-demo-banner__dot"></span>' +
 			'<span class="rg-demo-banner__text"></span>' +
 			'<button type="button" class="rg-demo-banner__btn" id="rg-demo-reset"></button>';

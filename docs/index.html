@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>Elpis RAG · Build knowledge. Power intelligence.</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0a92e'/%3E%3Cg fill='none' stroke='%231a1200' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 9h17'/%3E%3Cpath d='M7.5 15h3.8'/%3E%3Cpath d='M7.5 21h5'/%3E%3Ccircle cx='19.2' cy='17.5' r='4.2'/%3E%3Cpath d='M22.2 20.5 25 23.3'/%3E%3C/g%3E%3C/svg%3E">
+	<meta name="description" content="A self-hosted knowledge base and RAG platform built on Elpis. Upload documents, test retrieval and chat with citations, and call the same knowledge base from your own system over HTTP.">
+	<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+	<header class="bar">
+		<a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f0a92e"/><g fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9h17"/><path d="M7.5 15h3.8"/><path d="M7.5 21h5"/><circle cx="19.2" cy="17.5" r="4.2"/><path d="M22.2 20.5 25 23.3"/></g></svg>Elpis RAG</a>
+		<span class="sp"></span>
+		<nav class="nav">
+			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+			<a href="#features"><span data-l="en">Features</span><span data-l="zh">核心能力</span></a>
+			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
+			<a class="keep nav-demo" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a>
+			<a class="keep" href="https://github.com/fsiaonma/elpis-rag" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+		</nav>
+		<div class="seg" role="group" aria-label="Language / 语言"><button type="button" data-set="en">EN</button><button type="button" data-set="zh">中文</button></div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<div class="hero-text">
+				<p class="eyebrow"><i></i><span data-l="en">Open source · MIT · Built on Elpis</span><span data-l="zh">开源 · MIT · 基于 Elpis</span></p>
+				<h1>
+					<span data-l="en">Build <em>knowledge</em>.<br>Power intelligence.</span>
+					<span data-l="zh">沉淀你的<em>知识</em>，<br>驱动可核对的问答。</span>
+				</h1>
+				<p class="lead">
+					<span data-l="en">A self-hosted knowledge base and RAG platform. Upload PDF, DOCX, Markdown, TXT, or HTML documents, test retrieval and chat with inline citations, then call the same knowledge base from your own system over HTTP.</span>
+					<span data-l="zh">基于 Elpis 的自部署知识库与 RAG 平台。上传 PDF、DOCX、Markdown、TXT 或 HTML 文档，测试检索与带引用的对话，再让自己的业务系统通过 HTTP 调用同一个知识库。</span>
+				</p>
+				<div class="actions">
+					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">在线体验</span> <b>→</b></a>
+					<a class="btn" href="#start"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></a>
+					<a class="btn" href="https://github.com/fsiaonma/elpis-rag" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="install">
+					<code><em>$</em> git clone https://github.com/fsiaonma/elpis-rag.git &amp;&amp; cd elpis-rag &amp;&amp; npm install &amp;&amp; RAG_MOCK=1 npm start</code>
+					<button type="button" data-copy="git clone https://github.com/fsiaonma/elpis-rag.git && cd elpis-rag && npm install && RAG_MOCK=1 npm start"><span data-l="en">Copy</span><span data-l="zh">复制</span></button>
+				</div>
+			</div>
+
+			<figure class="shot">
+				<a href="demo/" aria-label="Open the Elpis RAG live demo">
+					<div class="shot-bar"><i></i><i></i><i></i><span>fsiaonma.github.io/elpis-rag/demo/</span></div>
+					<img src="screenshots/chat.png" width="2880" height="1800" alt="Elpis RAG chat playground showing a grounded answer with inline citations and source chunks" decoding="async">
+				</a>
+			</figure>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Why</span><span data-l="zh">为什么</span></p>
+				<h2><span data-l="en">An answer is easy. One you can trace is rare.</span><span data-l="zh">生成回答容易，能追根溯源的回答很少。</span></h2>
+				<p>
+					<span data-l="en">Most chat wrappers hand you a paragraph and hide where it came from. Elpis RAG keeps every chunk, score, and execution step in plain sight.</span>
+					<span data-l="zh">多数问答外壳只给你一段话，却藏起了依据。Elpis RAG 把命中的片段、相似度分数和每一步执行耗时都摆在明面上。</span>
+				</p>
+			</div>
+			<div class="promises">
+				<article class="promise">
+					<b>01</b>
+					<h3><span data-l="en">Grounded with citations</span><span data-l="zh">每条回答都有出处</span></h3>
+					<p>
+						<span data-l="en">Answers point directly to the matched document chunks and PDF page numbers they drew from. <strong>When nothing reaches the threshold, no reference is invented.</strong></span>
+						<span data-l="zh">回答直接标注所依据的文档片段与 PDF 页码，并在右侧展开原文。<strong>没有片段达到阈值时，不会凭空编造引用。</strong></span>
+					</p>
+				</article>
+				<article class="promise">
+					<b>02</b>
+					<h3><span data-l="en">Full execution trace</span><span data-l="zh">全链路调用追踪</span></h3>
+					<p>
+						<span data-l="en">Every retrieval and chat request records its steps, latency, token usage, and the exact messages sent to the model. Debug quality before integrating.</span>
+						<span data-l="zh">每次检索与问答都记录完整步骤、耗时、token 用量以及发给模型的消息。在接入业务系统前先看清回答是怎么来的。</span>
+					</p>
+					<div class="badges">
+						<span class="badge" style="--c:#f0a92e"><i></i>retrieve</span>
+						<span class="badge" style="--c:#3fc48f"><i></i>score</span>
+						<span class="badge" style="--c:#e8894a"><i></i>prompt</span>
+						<span class="badge" style="--c:#a79bf0"><i></i>generate</span>
+					</div>
+				</article>
+				<article class="promise">
+					<b>03</b>
+					<h3><span data-l="en">Self-hosted and yours</span><span data-l="zh">私有部署，数据可控</span></h3>
+					<p>
+						<span data-l="en">Metadata lives in local JSON files; vectors live in Qdrant or local file indexes. Explore the full flow with <code>RAG_MOCK=1</code> and zero keys, then plug in Qianwen (DashScope) or any OpenAI-compatible model.</span>
+						<span data-l="zh">元数据存在本地 JSON 文件，向量存在 Qdrant 或本地文件索引。用 <code>RAG_MOCK=1</code> 无需任何 Key 即可走通全流程，再按需接入千问（百炼）或任意兼容 OpenAI 接口的模型。</span>
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Capabilities</span><span data-l="zh">核心能力</span></p>
+				<h2><span data-l="en">From raw files to production API</span><span data-l="zh">从原始文档到生产接口的完整闭环</span></h2>
+				<p>
+					<span data-l="en">Six workspaces inside one dashboard. Everything is configured per knowledge base, so teams and products stay cleanly isolated.</span>
+					<span data-l="zh">六个模块集中在同一个工作台里。切片、检索、提示词与 API Key 均按知识库独立配置，不同业务彼此隔离。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#f0a92e"><small><i></i>01</small><h3><span data-l="en">Knowledge bases</span><span data-l="zh">多知识库隔离</span></h3><p><span data-l="en">Isolated documents, Qdrant collections (<code>elpis_rag_&lt;id&gt;</code>), chunking rules, retrieval settings, and prompts per workspace.</span><span data-l="zh">每个知识库拥有独立的文档集合、Qdrant collection（<code>elpis_rag_&lt;id&gt;</code>）、切片参数、检索阈值与提示词。</span></p></article>
+				<article class="chapter" style="--c:#e8894a"><small><i></i>02</small><h3><span data-l="en">Document ingestion</span><span data-l="zh">多格式文档解析</span></h3><p><span data-l="en">Upload PDF, DOCX, Markdown, TXT, and HTML up to 20 MB per file. Background jobs report parsing, chunking, embedding, and indexing status live.</span><span data-l="zh">支持 PDF、DOCX、Markdown、TXT、HTML，单文件最大 20 MB。后台任务异步执行解析、切片、向量化并实时展示进度。</span></p></article>
+				<article class="chapter" style="--c:#3fc48f"><small><i></i>03</small><h3><span data-l="en">Retrieval playground</span><span data-l="zh">检索测试</span></h3><p><span data-l="en">Run vector search without calling the chat model. Inspect matched chunks and similarity scores while tuning Top K and score threshold.</span><span data-l="zh">只做向量检索、不调用对话模型。观察命中片段与相似度排序，快速调优 Top K 与相似度阈值。</span></p></article>
+				<article class="chapter" style="--c:#f6bb52"><small><i></i>04</small><h3><span data-l="en">Chat playground</span><span data-l="zh">对话测试</span></h3><p><span data-l="en">Multi-turn Q&amp;A grounded in your documents, with inline citations, side-by-side source panel, retrieval/generation timings, and prompt debug view.</span><span data-l="zh">基于知识库文档的多轮问答，附带内联引用、侧边原文面板、检索与生成耗时统计以及调试消息查看。</span></p></article>
+				<article class="chapter" style="--c:#a79bf0"><small><i></i>05</small><h3><span data-l="en">HTTP API &amp; keys</span><span data-l="zh">API 集成与鉴权</span></h3><p><span data-l="en">Generate per-knowledge-base API keys (<code>X-API-Key</code>) and call <code>/api/v1</code> endpoints for retrieval, multi-turn chat, and document management.</span><span data-l="zh">按知识库发放与吊销 API Key（<code>X-API-Key</code>），通过 <code>/api/v1</code> 接口完成检索、多轮问答与文档管理。</span></p></article>
+				<article class="chapter" style="--c:#f0616d"><small><i></i>06</small><h3><span data-l="en">Traces &amp; evaluation</span><span data-l="zh">调用追踪与评测</span></h3><p><span data-l="en">Review step-by-step inputs, outputs, and errors for every call, and plug into <code>elpis-eval</code> for repeatable quality checks.</span><span data-l="zh">回看每次调用的逐步输入、输出与错误信息，并可配合 <code>elpis-eval</code> 进行可重复的质量评测。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Pipeline</span><span data-l="zh">它怎么工作</span></p>
+				<h2><span data-l="en">Five steps from upload to answer</span><span data-l="zh">五步，从文档变成可信回答</span></h2>
+			</div>
+			<div class="steps">
+				<article class="step"><h3><span data-l="en">Parse</span><span data-l="zh">解析</span></h3><p><span data-l="en">Extract plain text and PDF page numbers from PDF, DOCX, Markdown, TXT, or HTML files.</span><span data-l="zh">从 PDF、DOCX、Markdown、TXT 或 HTML 中提取正文与 PDF 页码信息。</span></p></article>
+				<article class="step"><h3><span data-l="en">Chunk</span><span data-l="zh">切片</span></h3><p><span data-l="en">Split text with a sliding window (default 800 chars, 100 overlap) or chunk PDFs by page.</span><span data-l="zh">按定长滑动窗口（默认 800 字符、重叠 100）切分，PDF 也支持按页切分。</span></p></article>
+				<article class="step"><h3><span data-l="en">Embed</span><span data-l="zh">向量化</span></h3><p><span data-l="en">Encode chunks with <code>text-embedding-v3</code> (or local mock rules) inside a background job.</span><span data-l="zh">在后台任务中通过 <code>text-embedding-v3</code>（或本地 Mock 规则）将切片转为向量。</span></p></article>
+				<article class="step"><h3><span data-l="en">Index</span><span data-l="zh">入库</span></h3><p><span data-l="en">Write vectors into an isolated Qdrant collection or a local JSON file index.</span><span data-l="zh">写入该知识库专属的 Qdrant collection，或回退到本地 JSON 文件索引。</span></p></article>
+				<article class="step"><h3><span data-l="en">Retrieve &amp; chat</span><span data-l="zh">检索与问答</span></h3><p><span data-l="en">Filter by Top K and threshold, assemble context, generate an answer with citations and a trace.</span><span data-l="zh">按 Top K 与阈值筛选片段，组装上下文，生成带引用与追踪记录的回答。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section" id="start">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">快速开始</span></p>
+				<h2><span data-l="en">Try in seconds. Ship with Qdrant.</span><span data-l="zh">几秒跑起来，随时接入真实模型</span></h2>
+				<p>
+					<span data-l="en">Requires Node.js 22.12 or later. Start with mock mode to see the workflow, or connect Qdrant and a DashScope key.</span>
+					<span data-l="zh">需要 Node.js 22.12 或更高版本。可以先用 Mock 模式体验流程，也可以直接接入 Qdrant 与千问（百炼）API Key。</span>
+				</p>
+			</div>
+			<div class="start">
+				<article class="panel">
+					<h3><span data-l="en">Run locally</span><span data-l="zh">本地启动</span></h3>
+					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis-rag.git
+cd elpis-rag &amp;&amp; npm install
+
+<span data-l="en"><span># option 1: no key, no Docker (mock mode)</span></span><span data-l="zh"><span># 方式一：无需 Key 与 Docker（Mock 模式）</span></span>
+RAG_MOCK=1 npm start
+
+<span data-l="en"><span># option 2: real stack (Qdrant + Qianwen)</span></span><span data-l="zh"><span># 方式二：真实模型（Qdrant + 千问）</span></span>
+docker compose up -d
+export QWEN_API_KEY=<em>sk-...</em>
+npm start   <span data-l="en"><span># http://127.0.0.1:8080</span></span><span data-l="zh"><span># 打开 http://127.0.0.1:8080</span></span></pre></div>
+					<p>
+						<span data-l="en">You can also put settings in <code>config/config.local.js</code> (copy <code>config/config.local.example.js</code>; it is ignored by git). Sample documents are ready under <code>fixtures/</code>.</span>
+						<span data-l="zh">也可以把配置写进 <code>config/config.local.js</code>（复制 <code>config/config.local.example.js</code>，该文件不进 git）。<code>fixtures/</code> 目录下准备了可直接上传的样例文档。</span>
+					</p>
+				</article>
+				<article class="panel">
+					<h3><span data-l="en">Call from your system</span><span data-l="zh">从业务系统调用</span></h3>
+					<div class="term"><pre>curl -X POST 'http://127.0.0.1:8080/api/v1/knowledge-bases/<em>&lt;id&gt;</em>/chat' \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: <em>YOUR_API_KEY</em>' \
+  -d '{"question":"How is configuration layered?","includeSources":true}'</pre></div>
+					<p>
+						<span data-l="en">Generate an API key inside <strong>API Integration</strong>. Each key is scoped to a single knowledge base and shown once upon creation.</span>
+						<span data-l="zh">在控制台的 <strong>API 集成</strong> 页面生成 API Key。每个 Key 只绑定单个知识库，完整内容仅在创建时展示一次。</span>
+					</p>
+					<p>
+						<span data-l="en">Full endpoint reference: <a href="https://github.com/fsiaonma/elpis-rag/blob/main/docs/api.md" rel="noopener noreferrer">docs/api.md</a> · <a href="https://github.com/fsiaonma/elpis-rag/blob/main/docs/openapi.yaml" rel="noopener noreferrer">docs/openapi.yaml</a></span>
+						<span data-l="zh">完整接口说明见 <a href="https://github.com/fsiaonma/elpis-rag/blob/main/docs/api.md" rel="noopener noreferrer">docs/api.md</a> 与 <a href="https://github.com/fsiaonma/elpis-rag/blob/main/docs/openapi.yaml" rel="noopener noreferrer">docs/openapi.yaml</a>。</span>
+					</p>
+				</article>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt><span data-l="en">Default models</span><span data-l="zh">默认模型</span></dt>
+					<dd>
+						<span data-l="en">Uses <code>qwen-plus</code> for chat and <code>text-embedding-v3</code> for embeddings via DashScope's OpenAI-compatible endpoint. Override with <code>QWEN_LLM_MODEL</code> and <code>QWEN_EMBEDDING_MODEL</code>, or edit <code>config/config.local.js</code>.</span>
+						<span data-l="zh">默认通过阿里云百炼的 OpenAI 兼容接口调用 <code>qwen-plus</code>（对话）与 <code>text-embedding-v3</code>（向量化）。可通过 <code>QWEN_LLM_MODEL</code>、<code>QWEN_EMBEDDING_MODEL</code> 或 <code>config/config.local.js</code> 覆盖。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Vector store</span><span data-l="zh">向量存储</span></dt>
+					<dd>
+						<span data-l="en">Defaults to Qdrant at <code>http://127.0.0.1:6333</code> (collections are created automatically). Set <code>RAG_VECTOR_DRIVER=file</code> to store vectors in local JSON files without Docker.</span>
+						<span data-l="zh">默认连接 <code>http://127.0.0.1:6333</code> 上的 Qdrant（collection 会在首篇文档入库时自动创建）。设为 <code>RAG_VECTOR_DRIVER=file</code> 可直接存本地 JSON 文件，无需 Docker。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">What the live demo is</span><span data-l="zh">在线体验说明</span></dt>
+					<dd>
+						<span data-l="en">The <a href="demo/">live demo</a> is the real frontend running as static files in your browser: 5 Elpis documentation PDFs, 142 chunks, 10 answers recorded from the real Qianwen + Qdrant stack, and keyword matching for any other question.</span>
+						<span data-l="zh"><a href="demo/">在线体验</a>是同一套前端界面的纯静态版本：预置 5 份 Elpis 官方文档 PDF（142 个切片），10 个示例问题为真实环境（千问 + Qdrant）录制，其余问题通过浏览器内关键词匹配返回片段。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Data &amp; security</span><span data-l="zh">数据与安全</span></dt>
+					<dd>
+						<span data-l="en">Knowledge bases, documents, chunks, and traces are stored under <code>RAG_DATA_DIR</code> (<code>./data</code>). The admin interface has no login; only <code>/api/v1</code> is protected by API keys, so keep the admin UI behind your private network.</span>
+						<span data-l="zh">知识库、文档、切片与追踪记录保存在 <code>RAG_DATA_DIR</code>（<code>./data</code>）。管理界面没有登录，仅 <code>/api/v1</code> 受 API Key 保护，请勿将管理后台直接暴露到公网。</span>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">在线体验</span></p>
+				<h2><span data-l="en">Explore the workspace in your browser</span><span data-l="zh">在浏览器里直接体验完整工作台</span></h2>
+				<p>
+					<span data-l="en">No install, no account. Create knowledge bases, upload documents, run retrieval, and chat with the pre-loaded Elpis docs. Everything stays in your browser and can be reset anytime.</span>
+					<span data-l="zh">无需安装，无需账号。你可以新建知识库、上传文档、测试检索，并向预置的 Elpis 官方文档提问。所有改动只保存在当前浏览器，随时一键重置。</span>
+				</p>
+			</div>
+			<div class="previews">
+				<a class="preview" href="demo/">
+					<div class="preview-media"><img src="screenshots/overview.png" width="2880" height="1800" alt="Elpis RAG workspace overview" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>01 · <span data-l="en">Workspace</span><span data-l="zh">工作台</span></small>
+						<h3><span data-l="en">Overview</span><span data-l="zh">概览</span></h3>
+						<p><span data-l="en">Track knowledge bases, indexed documents, chunk counts, recent chats, and runtime status at a glance.</span><span data-l="zh">一屏查看知识库数量、文档索引进度、切片总数、近期问答与运行环境。</span></p>
+						<span class="foot"><span data-l="en">Open overview →</span><span data-l="zh">打开概览 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/view/dashboard/sider/documents?proj_key=workspace&amp;key=main&amp;sider_key=documents">
+					<div class="preview-media"><img src="screenshots/documents.png" width="2880" height="1800" alt="Elpis RAG document management" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>02 · <span data-l="en">Ingestion</span><span data-l="zh">文档入库</span></small>
+						<h3><span data-l="en">Documents &amp; chunks</span><span data-l="zh">文档与切片</span></h3>
+						<p><span data-l="en">Inspect the 5 pre-indexed Elpis PDFs, browse parsed text and 142 chunks, or upload your own files.</span><span data-l="zh">查看 5 份预置 Elpis PDF、浏览解析文本与 142 个切片，或直接上传自己的文档。</span></p>
+						<span class="foot"><span data-l="en">Open documents →</span><span data-l="zh">打开文档管理 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/view/dashboard/sider/retrieval-playground?proj_key=workspace&amp;key=main&amp;sider_key=retrievalPlayground">
+					<div class="preview-media"><img src="screenshots/retrieval.png" width="2880" height="1800" alt="Elpis RAG retrieval playground" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>03 · <span data-l="en">Playground</span><span data-l="zh">效果测试</span></small>
+						<h3><span data-l="en">Retrieval test</span><span data-l="zh">检索测试</span></h3>
+						<p><span data-l="en">Search across chunks, compare similarity scores, and jump into the execution trace for each query.</span><span data-l="zh">直接检索命中片段、对比相似度分数，并一键跳转查看本次查询的追踪详情。</span></p>
+						<span class="foot"><span data-l="en">Open retrieval →</span><span data-l="zh">打开检索测试 →</span></span>
+					</div>
+				</a>
+			</div>
+			<p class="more"><a class="btn btn-main" href="demo/"><span data-l="en">Launch live demo</span><span data-l="zh">进入在线体验</span> <b>→</b></a></p>
+		</section>
+
+		<section class="section">
+			<div class="band">
+				<div>
+					<h2><span data-l="en">Runs on Elpis</span><span data-l="zh">跑在 Elpis 上</span></h2>
+					<p>
+						<span data-l="en">Module loading, chunking helpers, LLM/embedding resolvers, background jobs, traces, and dashboard views come from the framework. Elpis RAG is an application repository; Elpis is the NestJS + Vue + LangGraph framework underneath.</span>
+						<span data-l="zh">模块扫描、切片工具、模型与向量解析、后台任务、Trace 和 dashboard 页面均来自框架本身。Elpis RAG 是一个业务仓库；Elpis 是它底层的 NestJS + Vue + LangGraph 框架。</span>
+					</p>
+				</div>
+				<a class="btn btn-main" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer"><span data-l="en">About Elpis</span><span data-l="zh">了解 Elpis</span> <b>→</b></a>
+			</div>
+		</section>
+
+		<footer>
+			<p>
+				<a href="https://github.com/fsiaonma/elpis-rag" rel="noopener noreferrer">Elpis RAG</a> · MIT ·
+				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a> ·
+				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
+				<a href="https://github.com/fsiaonma/elpis-rag/blob/main/docs/api.md" rel="noopener noreferrer"><span data-l="en">API Docs</span><span data-l="zh">API 文档</span></a>
+			</p>
+		</footer>
+	</main>
+	<script src="site/site.js" defer></script>
+</body>
+</html>

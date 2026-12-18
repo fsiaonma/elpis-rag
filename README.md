@@ -6,7 +6,7 @@
 
 A self-hosted knowledge base and RAG platform built on [Elpis](https://github.com/fsiaonma/elpis). Upload documents, test retrieval and chat with citations, then call the same knowledge base from your own system over HTTP.
 
-**Live demo: <https://fsiaonma.github.io/elpis-rag/>** (static, no backend — see [what the demo is](#live-demo))
+**Website: <https://fsiaonma.github.io/elpis-rag/>** · **Live demo: <https://fsiaonma.github.io/elpis-rag/demo/>** (static, no backend — see [what the demo is](#live-demo))
 
 ![Chat with citations](docs/screenshots/chat.png)
 
@@ -120,7 +120,7 @@ See [docs/api.md](docs/api.md) and [docs/openapi.yaml](docs/openapi.yaml) for al
 
 ## Live demo
 
-The demo at <https://fsiaonma.github.io/elpis-rag/> is the same interface served as static files, with the API replaced by code running in your browser:
+The demo at <https://fsiaonma.github.io/elpis-rag/demo/> is the same interface served as static files, with the API replaced by code running in your browser:
 
 - It ships one knowledge base: five PDFs of the Elpis documentation, 142 chunks, indexed by the real pipeline.
 - The ten sample questions return answers and citations recorded from the real stack (Qianwen + Qdrant).
