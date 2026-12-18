@@ -108,11 +108,11 @@
 		if (!textEl || !btnEl) return;
 		if (isZh()) {
 			if (homeEl) homeEl.textContent = '← 返回官网';
-			textEl.textContent = '在线演示模式 · 预置 Elpis 官方文档，新建与上传仅保存在当前浏览器';
+			textEl.textContent = '在线演示模式 · 预置 Elpis 官方文档与 ai-radar 知识库，新建与上传仅保存在当前浏览器';
 			btnEl.textContent = '重置数据';
 		} else {
 			if (homeEl) homeEl.textContent = '← Home';
-			textEl.textContent = 'Live demo · Pre-loaded Elpis docs. Created items and uploads stay in this browser.';
+			textEl.textContent = 'Live demo · Pre-loaded Elpis docs & ai-radar KB. Created items and uploads stay in this browser.';
 			btnEl.textContent = 'Reset data';
 		}
 	}
@@ -242,6 +242,7 @@
 		const norm = normalizeQuery(question);
 		if (!norm) return null;
 		for (const item of state.recordedQa) {
+			if (item.knowledgeBaseId && item.knowledgeBaseId !== kbId) continue;
 			if (normalizeQuery(item.question) === norm) {
 				return item;
 			}
