@@ -613,10 +613,14 @@ html.dark .el-button {
 	font-weight: 500;
 }
 
-html.dark .el-button--primary {
+/* 只针对实心主按钮：链接 / 文字 / 朴素按钮的文字本身就是主色，不能改成深色。 */
+html.dark .el-button--primary:not(.is-link):not(.is-text):not(.is-plain) {
 	--el-button-text-color: var(--rg-on-primary);
 	--el-button-hover-text-color: var(--rg-on-primary);
 	--el-button-active-text-color: var(--rg-on-primary);
+}
+
+html.dark .el-button--primary:not(.is-link):not(.is-text):not(.is-plain) {
 	--el-button-hover-bg-color: var(--rg-primary-hover);
 	--el-button-hover-border-color: var(--rg-primary-hover);
 	--el-button-active-bg-color: var(--rg-primary-active);
