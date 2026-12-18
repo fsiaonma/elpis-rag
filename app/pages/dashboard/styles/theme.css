@@ -293,8 +293,17 @@ html.dark body {
 	display: none;
 }
 
+/* 首次点进某个分组时 Element Plus 会把它「展开」并播放高度动画；分组本来就是展开的，
+   这里把动画用到的属性全部固定住，避免菜单从上往下重新长出来。 */
 .sider-container > .el-aside .el-sub-menu > .el-menu {
 	display: block !important;
+	height: auto !important;
+	max-height: none !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	overflow: visible !important;
+	opacity: 1 !important;
+	transition: none !important;
 }
 
 /* ---------- 页面骨架 ---------- */
