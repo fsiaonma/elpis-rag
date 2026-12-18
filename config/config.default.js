@@ -16,7 +16,7 @@ const MockLlm = mockMode
 
 module.exports = {
   name: 'elpis-rag',
-  homePage: '/view/dashboard/rag-home?proj_key=workspace&key=ragDashboard',
+  homePage: '/view/dashboard/sider/rag-home?proj_key=workspace&key=main&sider_key=ragDashboard',
 
   rag: {
     dataDir,

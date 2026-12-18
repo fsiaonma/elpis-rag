@@ -45,6 +45,8 @@ html.dark {
 	--rg-radius: 10px;
 	--rg-radius-sm: 6px;
 	--rg-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+	/* 内容区上方被占用的高度：顶栏 56px（在线演示再加 32px 提示条）。 */
+	--rg-top: 56px;
 
 	/* Element Plus：深色变量整体改为暖黑 + 琥珀金。 */
 	--el-color-white: #ffffff;
@@ -205,97 +207,9 @@ html.dark body {
 	box-shadow: 0 3px 10px rgba(240, 169, 46, 0.25);
 }
 
+/* 导航在左侧边栏；顶部只剩 Elpis 要求的一个入口，不显示。 */
 .header-container > .el-header .el-menu {
-	background: transparent;
-	height: 56px;
-	--el-menu-hover-bg-color: transparent;
-	--el-menu-bg-color: transparent;
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-menu-item {
-	height: 56px;
-	line-height: 56px;
-	padding: 0 14px;
-	font-size: 13px;
-	color: var(--rg-text-2);
-	border-bottom: 2px solid transparent;
-	transition: color 0.15s ease;
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-menu-item:hover,
-.header-container > .el-header .el-menu--horizontal > .el-menu-item:focus {
-	background: transparent;
-	color: var(--rg-text);
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-menu-item.is-active {
-	color: var(--rg-text) !important;
-	font-weight: 600;
-	border-bottom-color: var(--rg-primary);
-	background: transparent;
-}
-
-/* 分组菜单（知识库 / 效果测试）：标题与普通菜单项保持同一套样式 */
-.header-container > .el-header .el-menu--horizontal > .el-sub-menu {
-	height: 56px;
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-sub-menu > .el-sub-menu__title {
-	height: 56px;
-	line-height: 56px;
-	padding: 0 30px 0 14px;
-	font-size: 13px;
-	color: var(--rg-text-2);
-	background: transparent;
-	border-bottom: 2px solid transparent;
-	transition: color 0.15s ease;
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-sub-menu > .el-sub-menu__title:hover {
-	color: var(--rg-text);
-	background: transparent;
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-sub-menu.is-active > .el-sub-menu__title {
-	color: var(--rg-text) !important;
-	font-weight: 600;
-	border-bottom-color: var(--rg-primary);
-}
-
-.header-container > .el-header .el-menu--horizontal > .el-sub-menu .el-sub-menu__icon-arrow {
-	right: 12px;
-	color: var(--rg-text-3);
-}
-
-/* 分组的下拉面板挂在 body 下，不在 header 内 */
-html.dark .el-menu--horizontal.el-menu--popup-container .el-menu--popup,
-html.dark .el-popper .el-menu--popup {
-	min-width: 148px;
-	padding: 6px;
-	border: 1px solid var(--rg-border-strong);
-	border-radius: 10px;
-	background: var(--rg-surface);
-	box-shadow: var(--rg-shadow-pop);
-}
-
-html.dark .el-menu--popup .el-menu-item {
-	height: 34px;
-	line-height: 34px;
-	padding: 0 12px;
-	border-radius: 6px;
-	font-size: 13px;
-	color: var(--rg-text-2);
-	background: transparent;
-}
-
-html.dark .el-menu--popup .el-menu-item:hover {
-	color: var(--rg-text);
-	background: var(--rg-surface-3);
-}
-
-html.dark .el-menu--popup .el-menu-item.is-active {
-	color: var(--rg-primary);
-	background: var(--rg-primary-soft);
+	display: none;
 }
 
 .header-container > .el-header .setting-panel {
@@ -309,6 +223,78 @@ html.dark .el-menu--popup .el-menu-item.is-active {
 
 .header-container > .el-main {
 	background: var(--rg-bg);
+}
+
+/* ---------- 左侧边栏（Elpis sider-container） ---------- */
+
+.header-container > .el-main {
+	overflow: hidden;
+}
+
+.sider-container {
+	height: calc(100vh - var(--rg-top)) !important;
+}
+
+.sider-container > .el-aside {
+	width: 216px !important;
+	padding: 14px 10px;
+	box-sizing: border-box;
+	background: var(--rg-surface);
+	border-right: 1px solid var(--rg-border) !important;
+}
+
+.sider-container > .el-main {
+	padding: 0;
+	overflow: auto !important;
+}
+
+.sider-container > .el-aside .el-menu {
+	background: transparent;
+	border-right: 0;
+}
+
+.sider-container > .el-aside .el-menu-item {
+	height: 36px;
+	line-height: 36px;
+	margin: 2px 0;
+	padding: 0 12px !important;
+	border-radius: 7px;
+	font-size: 13px;
+	color: var(--rg-text-2);
+}
+
+.sider-container > .el-aside .el-menu-item:hover {
+	color: var(--rg-text);
+	background: var(--rg-surface-3);
+}
+
+.sider-container > .el-aside .el-menu-item.is-active {
+	font-weight: 600;
+	color: var(--rg-primary);
+	background: var(--rg-primary-soft);
+}
+
+/* 分组只是小标题：始终展开，不能折叠。 */
+.sider-container > .el-aside .el-sub-menu__title {
+	height: 30px;
+	line-height: 30px;
+	margin-top: 14px;
+	padding: 0 12px !important;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	color: var(--rg-text-3) !important;
+	background: transparent !important;
+	cursor: default;
+	pointer-events: none;
+}
+
+.sider-container > .el-aside .el-sub-menu__icon-arrow {
+	display: none;
+}
+
+.sider-container > .el-aside .el-sub-menu > .el-menu {
+	display: block !important;
 }
 
 /* ---------- 页面骨架 ---------- */
@@ -813,6 +799,11 @@ html.dark .el-message {
 	border-color: var(--rg-warning);
 }
 
-html.elpis-demo .chat-page {
-	height: calc(100vh - 88px);
+html.elpis-demo {
+	--rg-top: 88px;
+}
+
+/* 提示条占了 32px，外壳相应减高，避免整页多出一段滚动。 */
+html.elpis-demo .header-container {
+	height: calc(100vh - 32px) !important;
 }

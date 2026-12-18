@@ -270,7 +270,7 @@ onMounted(load);
 .chat-page {
 	display: flex;
 	flex-direction: column;
-	height: calc(100vh - 56px);
+	height: calc(100vh - var(--rg-top));
 	min-height: 480px;
 }
 

@@ -15,7 +15,7 @@ const SKIP_WEB = process.argv.includes('--skip-web');
 // 部署在域名根路径时设 DEMO_BASE=/。Elpis 的路由没有显式 base，vue-router 会读取 <base href>，
 // 静态资源的绝对路径则在产物里改写，都不需要改动 Elpis。
 const BASE = normalizeBase(process.env.DEMO_BASE || '/elpis-rag/');
-const HOME_ROUTE = '/view/dashboard/rag-home?proj_key=workspace&key=ragDashboard';
+const HOME_ROUTE = '/view/dashboard/sider/rag-home?proj_key=workspace&key=main&sider_key=ragDashboard';
 const DEFAULT_ROUTE = `${BASE.slice(0, -1)}${HOME_ROUTE}`;
 
 function normalizeBase(value) {

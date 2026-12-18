@@ -6,16 +6,16 @@ const STORAGE_KEY = 'elpis-rag:kbId';
 
 /** 各功能页的菜单 key 与路由，对应 model/rag/model.js 中的菜单定义。 */
 export const PAGES = {
-	overview: { key: 'ragDashboard', path: '/view/dashboard/rag-home' },
-	knowledgeBases: { key: 'knowledgeBases', path: '/view/dashboard/knowledge-bases' },
-	documents: { key: 'documents', path: '/view/dashboard/documents' },
-	retrieval: { key: 'retrievalPlayground', path: '/view/dashboard/retrieval-playground' },
-	chat: { key: 'chatPlayground', path: '/view/dashboard/chat-playground' },
-	api: { key: 'apiIntegration', path: '/view/dashboard/integration' },
-	traces: { key: 'traces', path: '/view/dashboard/traces' },
+	overview: { key: 'ragDashboard', path: '/view/dashboard/sider/rag-home' },
+	knowledgeBases: { key: 'knowledgeBases', path: '/view/dashboard/sider/knowledge-bases' },
+	documents: { key: 'documents', path: '/view/dashboard/sider/documents' },
+	retrieval: { key: 'retrievalPlayground', path: '/view/dashboard/sider/retrieval-playground' },
+	chat: { key: 'chatPlayground', path: '/view/dashboard/sider/chat-playground' },
+	api: { key: 'apiIntegration', path: '/view/dashboard/sider/integration' },
+	traces: { key: 'traces', path: '/view/dashboard/sider/traces' },
 };
 
-/** 页面间跳转：保留 proj_key，并带上目标菜单 key 让顶部导航高亮正确。 */
+/** 页面间跳转：保留 proj_key，并带上目标菜单 key（sider_key）让侧边栏高亮正确。 */
 export function useNavigate() {
 	const router = useRouter();
 	const route = useRoute();
@@ -24,7 +24,7 @@ export function useNavigate() {
 		if (!target) return;
 		router.push({
 			path: target.path,
-			query: { key: target.key, proj_key: route.query.proj_key, ...query },
+			query: { key: 'main', sider_key: target.key, proj_key: route.query.proj_key, ...query },
 		});
 	};
 }

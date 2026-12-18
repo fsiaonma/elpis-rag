@@ -20,7 +20,7 @@
 		key: 'workspace',
 		name: 'Elpis RAG',
 		desc: '默认工作区',
-		homePage: '/view/dashboard/rag-home?proj_key=workspace&key=ragDashboard',
+		homePage: '/view/dashboard/sider/rag-home?proj_key=workspace&key=main&sider_key=ragDashboard',
 		menu: [],
 	};
 

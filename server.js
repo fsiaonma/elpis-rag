@@ -3,7 +3,7 @@ process.env._ENV = process.env._ENV || (process.argv.includes('--dev') ? 'local'
 
 const { serverStart } = require('@fsiaonma/elpis');
 
-const HOME_PAGE = '/view/dashboard/rag-home?proj_key=workspace&key=ragDashboard';
+const HOME_PAGE = '/view/dashboard/sider/rag-home?proj_key=workspace&key=main&sider_key=ragDashboard';
 
 serverStart({
   name: 'elpis-rag',
