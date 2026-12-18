@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: elpis-rag API
+  version: 0.1.0
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+  /api/v1/knowledge-bases/{id}/chat:
+    post:
+      summary: RAG chat
+      parameters:
+        - in: header
+          name: X-API-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string }
+                conversationId: { type: string }
+                topK: { type: integer }
+                includeSources: { type: boolean }
+                debug: { type: boolean }
+  /api/v1/knowledge-bases/{id}/retrieve:
+    post:
+      summary: Vector retrieval
+      parameters:
+        - in: header
+          name: X-API-Key
+          required: true
+          schema: { type: string }

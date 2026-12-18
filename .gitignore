@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+data-test/
+.elpis/
+config/config.local.js
+.env
+app/public/dist/
+dist-demo/
+*.log
+.DS_Store

@@ -1,0 +1,38 @@
+{
+  "name": "elpis-rag",
+  "version": "0.1.0",
+  "private": false,
+  "license": "MIT",
+  "description": "AI Knowledge Base & RAG Application Platform — Build Knowledge. Power Intelligence. Built on Elpis.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "npm run build && npm run serve",
+    "build": "npm run build:modules && npm run build:web",
+    "build:modules": "tsc -p tsconfig.json",
+    "build:web": "node ./build.js",
+    "serve": "node ./server.js",
+    "job:ingest": "npm run build:modules && node -e \"require('@fsiaonma/elpis').jobStart('document-ingest', { input: process.argv[1] ? JSON.parse(process.argv[1]) : {} })\"",
+    "test": "npm run build:modules && node --require ./scripts/test-setup.js --test \"dist/**/*.test.js\" \"scripts/**/*.test.js\"",
+    "dev": "npm run build:modules && concurrently -n tsc,server \"tsc -w -p tsconfig.json --preserveWatchOutput\" \"nodemon --watch dist --delay 1 ./server.js --dev\"",
+    "dev:web": "node ./build.js --dev",
+    "fixtures:elpis-pdf": "node ./scripts/build-elpis-docs-pdf.js",
+    "demo:record": "node ./scripts/export-demo-seed.js --record",
+    "build:demo": "node ./scripts/build-demo.js"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "^2.1.5",
+    "mammoth": "^1.9.0",
+    "pdf-parse": "^1.1.1",
+    "typescript": "^6.0.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pdf-parse": "^1.1.4",
+    "concurrently": "^9.2.1",
+    "marked": "^18.4.2",
+    "nodemon": "^3.1.9"
+  }
+}
