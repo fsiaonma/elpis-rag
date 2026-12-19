@@ -1,6 +1,7 @@
 // 全局主题：本文件是业务侧唯一一定会被 dashboard 入口加载的模块，样式从这里引入。
 import './styles/theme.css';
 import './common/i18n.js';
+import './common/brand-home.js';
 
 const FAVICON =
 	"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0a92e'/%3E%3Cg fill='none' stroke='%231a1200' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 9h17'/%3E%3Cpath d='M7.5 15h3.8'/%3E%3Cpath d='M7.5 21h5'/%3E%3Ccircle cx='19.2' cy='17.5' r='4.2'/%3E%3Cpath d='M22.2 20.5 25 23.3'/%3E%3C/g%3E%3C/svg%3E";

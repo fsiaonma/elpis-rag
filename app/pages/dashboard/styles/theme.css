@@ -182,6 +182,25 @@ html.dark body {
 	flex-wrap: nowrap;
 }
 
+.header-container > .el-header .rg-brand-home {
+	display: inline-flex;
+	align-items: center;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.header-container > .el-header .rg-brand-home:hover .text,
+.header-container > .el-header .rg-brand-home:focus-visible .text {
+	color: var(--rg-primary);
+}
+
+.header-container > .el-header .rg-brand-home:focus-visible {
+	outline: 2px solid var(--rg-primary);
+	outline-offset: 4px;
+	border-radius: 6px;
+}
+
 .header-container > .el-header .title-panel .logo {
 	display: none;
 }
@@ -788,14 +807,6 @@ html.dark .el-message {
 	box-sizing: border-box;
 }
 
-.rg-demo-banner__dot {
-	width: 6px;
-	height: 6px;
-	border-radius: 50%;
-	background: var(--rg-warning);
-	flex-shrink: 0;
-}
-
 .rg-demo-banner__btn {
 	padding: 2px 8px;
 	border: 1px solid var(--rg-warning-line);
@@ -809,17 +820,6 @@ html.dark .el-message {
 
 .rg-demo-banner__btn:hover {
 	border-color: var(--rg-warning);
-}
-
-.rg-demo-banner__link {
-	color: var(--rg-text-2);
-	text-decoration: none;
-	font-size: 11.5px;
-	white-space: nowrap;
-}
-
-.rg-demo-banner__link:hover {
-	color: var(--rg-primary);
 }
 
 html.elpis-demo {
