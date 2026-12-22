@@ -22,7 +22,7 @@
     "build:demo": "node ./scripts/build-demo.js"
   },
   "dependencies": {
-    "@fsiaonma/elpis": "^2.1.5",
+    "@fsiaonma/elpis": "2.2.0",
     "mammoth": "^1.9.0",
     "pdf-parse": "^1.1.1",
     "typescript": "^6.0.3",
