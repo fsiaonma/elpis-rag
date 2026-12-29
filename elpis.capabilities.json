@@ -12,6 +12,32 @@
     ],
     "rules": "sdd/elpis-3/business.md",
     "evidence": "sdd/elpis-3/business.md#decision",
-    "verify": "scripts/business/check.cjs"
+    "verify": "scripts/business/check.cjs",
+    "analysis": {
+      "sources": [
+        "app/modules",
+        "app/rag",
+        "app/domain",
+        "app/store",
+        "app/jobs"
+      ],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "保留分块引用来源",
+          "quote": "结构化分块按原页码标记文档与知识库"
+        },
+        {
+          "category": "decision",
+          "title": "限定验收输入",
+          "quote": "只选择 manual"
+        },
+        {
+          "category": "business_scenario",
+          "title": "对照业务字段",
+          "quote": "assert.deepEqual(actual, expected)"
+        }
+      ]
+    }
   }
 ]
