@@ -1,0 +1,17 @@
+[
+  {
+    "id": "rag.chunk",
+    "purpose": "保留分块引用来源",
+    "contract": "{ target: \"manual\" } → { chunkId, documentId, knowledgeBaseId, page, content }",
+    "implementation": "app/rag/chunk-document.ts#buildChunks",
+    "entries": [
+      "app/rag/ingest.pipeline.ts"
+    ],
+    "skills": [
+      "check-rag"
+    ],
+    "rules": "sdd/elpis-3/business.md",
+    "evidence": "sdd/elpis-3/business.md#decision",
+    "verify": "scripts/business/check.cjs"
+  }
+]

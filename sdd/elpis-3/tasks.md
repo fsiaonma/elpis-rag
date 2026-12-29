@@ -7,3 +7,7 @@
 ## APP-10
 
 原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。1 张生产模板，固定模型摄取 Job、检索、引用归属与空库/缺库 3/3 通过。仍保留应用已有内部切片、模型解析和测试装配适配器，后续框架版本需复核。未连接生产知识库、Qdrant 与真实模型。
+
+## APP-12
+
+原 CLI 均报 MANIFEST_NOT_FOUND。用应用内 elpis capability list、show、verify 逐项核对实现、规则、证据、验收引用。npm run verify:business 对合成输入实调业务函数并检查反例，通过。尚未验证运行时注册。
