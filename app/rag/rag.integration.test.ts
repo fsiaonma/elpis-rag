@@ -72,6 +72,15 @@ describe('elpis-rag MVP pipeline (mock)', () => {
     assert.ok(result.hits[0].content.includes('10'));
   });
 
+  it('does not leak indexed hits into an empty or missing knowledge base', async () => {
+    const retrieval = app.get(RetrievalService);
+    const other = await store.createKnowledgeBase({ name: 'Empty fixture', description: 'test' });
+    const question = '公司的年假有多少天？';
+    const empty = await retrieval.retrieve(other.id, question, { topK: 3 });
+    assert.deepEqual(empty.hits, []);
+    await assert.rejects(retrieval.retrieve('missing-fixture', question), /Knowledge base not found/);
+  });
+
   it('answers chat with citation-friendly content', async () => {
     const chat = app.get(ChatService);
     const out = await chat.chat({
@@ -81,6 +90,7 @@ describe('elpis-rag MVP pipeline (mock)', () => {
     });
     assert.match(out.answer, /10/);
     assert.ok(out.sources.length > 0);
+    assert.ok(out.sources.every(source => source.documentId === documentId));
     assert.ok(out.traceId);
   });
 });

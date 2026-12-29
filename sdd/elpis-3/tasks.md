@@ -1,0 +1,9 @@
+# 3.0 复验
+
+[规格](spec.md) · [计划](plan.md)
+
+按 APP-10 升级 → APP-12 业务 → APP-13 影响 → APP-14 运行 → APP-17 展示 → APP-19 重装 → APP-20 公开验收推进。
+
+## APP-10
+
+原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。1 张生产模板，固定模型摄取 Job、检索、引用归属与空库/缺库 3/3 通过。仍保留应用已有内部切片、模型解析和测试装配适配器，后续框架版本需复核。未连接生产知识库、Qdrant 与真实模型。
