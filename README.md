@@ -35,6 +35,23 @@ Upload documents, test retrieval and chat with inline citations, inspect every e
 
 ---
 
+## Elpis 3.0.0 · Preserve chunk provenance
+
+Ingestion pipeline → chunking → citation metadata
+
+Place identical text on pages 2 and 7 of one document. Keep identical text on separate pages independently citable by document, page and knowledge base.
+
+[`rag.chunk`](https://fsiaonma.github.io/elpis-rag/site/business.html) · [Rules](sdd/elpis-3/business.md) · [Implementation](app/rag/chunk-document.ts) · [Replay](scripts/business/replay.cjs)
+
+From the repository root with Node.js 22.12+ and `@fsiaonma/elpis@3.0.0`, run the following checks. The replay uses synthetic data and a fixed model. It covers denial and answer correction. Production access and model quality need separate verification.
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## Why Elpis RAG?
 
 Most RAG wrappers return a paragraph and hide where it came from. Elpis RAG keeps every matched chunk, similarity score, and execution step visible:
@@ -54,7 +71,7 @@ Most RAG wrappers return a paragraph and hide where it came from. Elpis RAG keep
 | **Retrieval Playground** | Run vector search without calling the LLM. Inspect matched chunks and similarity scores while tuning `topK` and `scoreThreshold`. |
 | **Chat Playground** | Multi-turn grounded Q&A with inline citations, source viewer, retrieval/generation timings, token usage, and an optional prompt debug view. |
 | **HTTP API & Scoped Keys** | Generate and revoke per-knowledge-base API keys (displayed once on creation) and call `/api/v1` via `X-API-Key` or `Authorization: Bearer`. |
-| **Traces & Evaluation Ready** | Inspect step-by-step inputs, outputs, and errors for every call; export knowledge base snapshots and integrate with `elpis-eval` for repeatable quality evaluation. |
+| **Traces & Evaluation Ready** | Inspect step-by-step inputs, outputs, and errors for every call; export knowledge base snapshots for repeatable evaluation. |
 | **Bilingual UI (i18n)** | Dark-themed workspace built with Vue 3 and Element Plus. Defaults to English, with instant switching to Chinese persisted in `localStorage`. |
 
 ## Architecture
@@ -337,7 +354,7 @@ npm test             # Run integration tests (node:test)
 - [Architecture](docs/architecture.md)
 - [HTTP API Reference](docs/api.md) · [OpenAPI Spec](docs/openapi.yaml)
 - [Deployment Guide](docs/deploy.md)
-- [Evaluation with elpis-eval](docs/eval-integration.md)
+- [Historical elpis-eval integration](docs/eval-integration.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 

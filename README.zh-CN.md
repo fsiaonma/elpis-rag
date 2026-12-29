@@ -35,6 +35,23 @@
 
 ---
 
+## Elpis 3.0.0 · 保留分块引用来源
+
+摄取流水线 → 文档分块 → 引用元数据
+
+同一文档的第 2 页和第 7 页包含相同的文本。结构化分块按原页码标记文档与知识库。相同内容出现在不同页时引用不能合并。
+
+[`rag.chunk`](https://fsiaonma.github.io/elpis-rag/site/business.html) · [业务依据](sdd/elpis-3/business.md) · [业务实现](app/rag/chunk-document.ts) · [运行回放](scripts/business/replay.cjs)
+
+在本仓库根目录使用 Node.js 22.12+ 和 `@fsiaonma/elpis@3.0.0`。合成数据与固定模型用于验证授权拒绝和回答修复。生产授权和模型质量需要另行验证。
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## 为什么选择 Elpis RAG？
 
 多数 RAG 问答外壳只给你一段话，却隐藏了依据。Elpis RAG 把命中的片段、相似度分数和每一步执行耗时都摆在明面上：
@@ -54,7 +71,7 @@
 | **检索测试** | 仅执行向量检索、不调用对话模型。直观查看命中片段与相似度排序，快速调优 `topK` 与 `scoreThreshold`。 |
 | **对话测试** | 基于文档的多轮问答，提供内联引用、侧边原文面板、检索/生成耗时统计、Token 用量与可选的 Prompt 调试视图。 |
 | **HTTP API 与鉴权** | 按知识库生成与吊销 API Key（完整内容仅在创建时展示一次），通过 `X-API-Key` 或 `Authorization: Bearer` 调用 `/api/v1`。 |
-| **追踪与评测就绪** | 回看每次调用的逐步输入、输出与错误信息；支持导出知识库配置快照，并配合 `elpis-eval` 进行可重复的质量评测。 |
+| **追踪与评测就绪** | 回看每次调用的逐步输入、输出与错误信息；支持导出知识库配置快照，供重复评测使用。 |
 | **双语界面（i18n）** | 基于 Vue 3 与 Element Plus 构建的深色主题工作台。默认英文，支持在顶部栏即时切换中文，偏好自动保存至 `localStorage`。 |
 
 ## 系统架构
@@ -337,7 +354,7 @@ npm test             # 运行集成测试（node:test）
 - [系统架构](docs/architecture.md)
 - [HTTP API 说明](docs/api.md) · [OpenAPI 规范](docs/openapi.yaml)
 - [部署指南](docs/deploy.md)
-- [接入 elpis-eval 评测](docs/eval-integration.md)
+- [旧版 elpis-eval 联动记录](docs/eval-integration.md)
 - [路线图](ROADMAP.md)
 - [更新记录](CHANGELOG.md)
 

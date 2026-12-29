@@ -113,7 +113,7 @@
 				<article class="chapter" style="--c:#3fc48f"><small><i></i>03</small><h3><span data-l="en">Retrieval playground</span><span data-l="zh">检索测试</span></h3><p><span data-l="en">Run vector search without calling the chat model. Inspect matched chunks and similarity scores while tuning Top K and score threshold.</span><span data-l="zh">只做向量检索、不调用对话模型。观察命中片段与相似度排序，快速调优 Top K 与相似度阈值。</span></p></article>
 				<article class="chapter" style="--c:#f6bb52"><small><i></i>04</small><h3><span data-l="en">Chat playground</span><span data-l="zh">对话测试</span></h3><p><span data-l="en">Multi-turn Q&amp;A grounded in your documents, with inline citations, side-by-side source panel, retrieval/generation timings, and prompt debug view.</span><span data-l="zh">基于知识库文档的多轮问答，附带内联引用、侧边原文面板、检索与生成耗时统计以及调试消息查看。</span></p></article>
 				<article class="chapter" style="--c:#a79bf0"><small><i></i>05</small><h3><span data-l="en">HTTP API &amp; keys</span><span data-l="zh">API 集成与鉴权</span></h3><p><span data-l="en">Generate per-knowledge-base API keys (<code>X-API-Key</code>) and call <code>/api/v1</code> endpoints for retrieval, multi-turn chat, and document management.</span><span data-l="zh">按知识库发放与吊销 API Key（<code>X-API-Key</code>），通过 <code>/api/v1</code> 接口完成检索、多轮问答与文档管理。</span></p></article>
-				<article class="chapter" style="--c:#f0616d"><small><i></i>06</small><h3><span data-l="en">Traces &amp; evaluation</span><span data-l="zh">调用追踪与评测</span></h3><p><span data-l="en">Review step-by-step inputs, outputs, and errors for every call, and plug into <code>elpis-eval</code> for repeatable quality checks.</span><span data-l="zh">回看每次调用的逐步输入、输出与错误信息，并可配合 <code>elpis-eval</code> 进行可重复的质量评测。</span></p></article>
+				<article class="chapter" style="--c:#f0616d"><small><i></i>06</small><h3><span data-l="en">Traces &amp; evaluation</span><span data-l="zh">调用追踪与评测</span></h3><p><span data-l="en">Review step-by-step inputs, outputs, and errors for every call and verify citation metadata with <code>rag.chunk</code>.</span><span data-l="zh">回看每次调用的逐步输入、输出与错误信息，并用 <code>rag.chunk</code> 复核引用信息。</span></p></article>
 			</div>
 		</section>
 
@@ -262,6 +262,7 @@ npm start   <span data-l="en"><span># http://127.0.0.1:8080</span></span><span d
 
 		<footer>
 			<p>
+				<a href="site/business.html">Elpis 3.0.0 · rag.chunk ↗</a> ·
 				<a href="https://github.com/fsiaonma/elpis-rag" rel="noopener noreferrer">Elpis RAG</a> · MIT ·
 				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">在线体验</span></a> ·
 				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
